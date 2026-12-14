@@ -1,0 +1,20 @@
+{
+  "name": "bellguard-stellar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BellGuard — Post-Quantum (CAP-87 ML-DSA-44) + CAP-84 Muxed AI Agent Policy Vault & x402 Facilitator on Stellar Protocol 30",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "demo": "node scripts/server.mjs",
+    "deploy:testnet": "node scripts/deploy-testnet.mjs",
+    "test:e2e": "node scripts/demo-e2e.mjs",
+    "test:crypto": "node scripts/test-crypto.mjs"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "0.8.0",
+    "@stellar/stellar-sdk": "17.5.0"
+  }
+}
