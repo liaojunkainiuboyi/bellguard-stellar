@@ -470,13 +470,12 @@ impl BellGuardVault {
             .get(&DataKey::TotalSettled)
             .unwrap_or(0);
         let new_total = total.checked_add(amount).ok_or(BellGuardError::Overflow)?;
-        let tx_count: u64 = env
+        let prev_count: u64 = env
             .storage()
             .instance()
             .get(&DataKey::TxCount)
-            .unwrap_or(0)
-            .checked_add(1)
-            .ok_or(BellGuardError::Overflow)?;
+            .unwrap_or(0_u64);
+        let tx_count = prev_count.checked_add(1).ok_or(BellGuardError::Overflow)?;
         env.storage()
             .instance()
             .set(&DataKey::TotalSettled, &new_total);
