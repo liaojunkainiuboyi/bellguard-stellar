@@ -4,6 +4,7 @@
 
 > Built for **Stellar Hacks: Full Orbit** — combining native **NIST FIPS 204 ML-DSA-44** on-chain signature verification (`CAP-87`), **million-address muxed contract routing** (`CAP-84`), and programmable **AI agent spend guardrails** for autonomous **HTTP 402 (x402)** API settlement.
 
+[![Build & Test Soroban P30](https://github.com/liaojunkainiuboyi/bellguard-stellar/actions/workflows/build-soroban.yml/badge.svg)](https://github.com/liaojunkainiuboyi/bellguard-stellar/actions/workflows/build-soroban.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
 [![Stellar Protocol](https://img.shields.io/badge/Stellar-Protocol%2030%20(Bell)-38bdf8.svg)](https://developers.stellar.org/)
 [![Post-Quantum](https://img.shields.io/badge/CAP--87-ML--DSA--44%20(FIPS%20204)-a78bfa.svg)](https://csrc.nist.gov/pubs/fips/204/final)
@@ -94,18 +95,20 @@ Both `contracts/bellguard/src/lib.rs` (Soroban Rust) and `src/sdk/bellguard.mjs`
 
 ## Live Stellar Testnet Deployment (Protocol 30)
 
-> **Deployment Verification Table** — Populated with real, independently verifiable Stellar Testnet Protocol 30 IDs and Stellar Expert links upon Testnet deployment (`npm run deploy:testnet`).
+> **Verified Live on Stellar Testnet Protocol 30 ("Bell")** — Compiled via [GitHub Actions Run #49232706534](https://github.com/liaojunkainiuboyi/bellguard-stellar/actions/runs/49232706534) (`10/10` Rust unit tests passing, `13,166 B` Protocol v30 WASM, SHA-256 `a6f4a48cb8c8d3e89f66c1db10e08f1bc8d29065491edff15d1c474be4159764`), deployed live to Testnet, and verified end-to-end (`6/6` live Testnet assertions passing via `npm run test:e2e`). Full public manifest in [`deployment.json`](./deployment.json).
 
 | Artifact / Proof | Identifier / Hash | Stellar Expert Testnet Verification |
 |---|---|---|
 | **Network & Protocol** | Stellar Testnet (`Test SDF Network ; September 2015`) · Protocol `30` | [Soroban Testnet RPC](https://soroban-testnet.stellar.org) |
 | **Native XLM SAC Asset** | `CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC` | [View Asset Contract](https://stellar.expert/explorer/testnet/contract/CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC) |
-| **BellGuard Vault Contract (`C...`)** | `PENDING_TESTNET_DEPLOYMENT_CONTRACT_ID` | _Filled with live Stellar Expert contract link after deployment_ |
-| **Agent #101 (`Research Bot`) CAP-84 (`W...`)** | `PENDING_TESTNET_DEPLOYMENT_AGENT_101_W` | _Derived deterministically from Contract ID + `u64(101)`_ |
-| **Agent #102 (`Data Fetcher`) CAP-84 (`W...`)** | `PENDING_TESTNET_DEPLOYMENT_AGENT_102_W` | _Derived deterministically from Contract ID + `u64(102)`_ |
-| **Init & Vault Deposit Tx Hash** | `PENDING_TESTNET_DEPLOYMENT_INIT_TX` | _Filled with live Stellar Expert tx link after deployment_ |
-| **Agent Registration Tx Hash** | `PENDING_TESTNET_DEPLOYMENT_REGISTER_TX` | _Filled with live Stellar Expert tx link after deployment_ |
-| **Live CAP-87 ML-DSA-44 `pay_x402` Settlement Tx Hash** | `PENDING_TESTNET_DEPLOYMENT_PAY_X402_TX` | _Filled with live Stellar Expert tx link after deployment_ |
+| **BellGuard Vault Contract (`C...`)** | `CD2SN6EVR323HZ4DM72EM57EGSQQPFQLUSJKIFR6IQ5JKEKZTX77AWFB` | [View Vault Contract](https://stellar.expert/explorer/testnet/contract/CD2SN6EVR323HZ4DM72EM57EGSQQPFQLUSJKIFR6IQ5JKEKZTX77AWFB) |
+| **Agent #101 (`Research Bot`) CAP-84 (`W...`)** | `WD2SN6EVR323HZ4DM72EM57EGSQQPFQLUSJKIFR6IQ5JKEKZTX77AAAAAAAAAAAAMWWBC` | Derived from `CD2SN...AWFB` + `u64(101)` (2 XLM/tx, 10 XLM/day) |
+| **Agent #102 (`Data Fetcher`) CAP-84 (`W...`)** | `WD2SN6EVR323HZ4DM72EM57EGSQQPFQLUSJKIFR6IQ5JKEKZTX77AAAAAAAAAAAAM3HSC` | Derived from `CD2SN...AWFB` + `u64(102)` (1 XLM/tx, 5 XLM/day) |
+| **WASM Upload & Contract Deploy** | `c001b46d...ecec1b4` · `470ad828...07add00` (Ledgers `#6241759`–`#6241760`) | [Upload Tx](https://stellar.expert/explorer/testnet/tx/c001b46d8ef029b38b65357173bbae6bf8531f86d34d59d54d676a916ecec1b4) · [Deploy Tx](https://stellar.expert/explorer/testnet/tx/470ad828d45e270f6325281bda4030b6545a8837e720187bc9b81ea4107add00) |
+| **Init & 200 XLM CAP-84 Deposit** | `e1af2f92...b2e0735` · `5d1f9e7c...a0dbd1c` (Ledgers `#6241761`–`#6241762`) | [Init Tx](https://stellar.expert/explorer/testnet/tx/e1af2f92c2d281ddc4f876c91edda859f3dbe2e293e0ca4263d667b9bd2e0735) · [Deposit 200 XLM Tx](https://stellar.expert/explorer/testnet/tx/5d1f9e7ca5f044c41fcd160b4991cc43576c61e59a2a6c4e0413e8582a0dbd1c) |
+| **Agent Registrations (`#101`, `#102`)** | `872f1ee1...9c396f1` · `ceaffa30...83d14b5` (Ledgers `#6241763`–`#6241764`) | [Register #101 Tx](https://stellar.expert/explorer/testnet/tx/872f1ee1432caf9a1d1d85858d8f8c36672f6d76a7ec0158a7a931fe29c396f1) · [Register #102 Tx](https://stellar.expert/explorer/testnet/tx/ceaffa3014cfd7044c3134d4b11aac9f1958ecd296598f64b87fb7ed283d14b5) |
+| **Live CAP-87 ML-DSA-44 `pay_x402` Settlement** | `8cf11aed05734bbe5e9f934f52bd90897ff3ac7ff82126f5d5815e33a14d15f7` (`0.5 XLM -> HTTP 200`) | [View Live ML-DSA-44 Settlement Tx](https://stellar.expert/explorer/testnet/tx/8cf11aed05734bbe5e9f934f52bd90897ff3ac7ff82126f5d5815e33a14d15f7) |
+| **Live Circuit-Breaker Toggle (`set_agent_active`)** | `e17ec704bf9f1eff90a38bfdbaf9c3e73fcb74fb811ff12b9cbb24de8683f13f` (Agent `#102`) | [View Circuit-Breaker Tx](https://stellar.expert/explorer/testnet/tx/e17ec704bf9f1eff90a38bfdbaf9c3e73fcb74fb811ff12b9cbb24de8683f13f) |
 
 ---
 
@@ -118,7 +121,7 @@ Both `contracts/bellguard/src/lib.rs` (Soroban Rust) and `src/sdk/bellguard.mjs`
 ### Run Immediately
 
 ```bash
-git clone <YOUR_REPO_URL> bellguard-stellar
+git clone https://github.com/liaojunkainiuboyi/bellguard-stellar.git bellguard-stellar
 cd bellguard-stellar
 npm install && npm run demo
 ```

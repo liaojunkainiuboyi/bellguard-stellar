@@ -1,0 +1,99 @@
+{
+  "project": "BellGuard",
+  "deployedAt": "2026-12-14T07:14:36.081Z",
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "protocolVersion": 30,
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "wasmSha256": "a6f4a48cb8c8d3e89f66c1db10e08f1bc8d29065491edff15d1c474be4159764",
+  "contractId": "CD2SN6EVR323HZ4DM72EM57EGSQQPFQLUSJKIFR6IQ5JKEKZTX77AWFB",
+  "explorerContractUrl": "https://stellar.expert/explorer/testnet/contract/CD2SN6EVR323HZ4DM72EM57EGSQQPFQLUSJKIFR6IQ5JKEKZTX77AWFB",
+  "paymentToken": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "adminAddress": "GCNLIEZODIVS67ECMEUGMNDXEF424XU5YOX6A4P2FPSCJ7YAKAUSMMI3",
+  "merchantAddress": "GCADJQXGFEEA5ATLCCQUQ53GWWHSQR7UQAX557EOJOV62LVS7UC3C4SY",
+  "rogueMerchantAddress": "GBJ57QARJCH2IMEOA5EABJQIWWTQENXUHOJTIWYZO7X4MMVDOTRSKLKJ",
+  "initialDepositXlm": "200",
+  "initialDepositStroops": "2000000000",
+  "agents": [
+    {
+      "agentId": 101,
+      "name": "Research Bot",
+      "muxedAddress": "WD2SN6EVR323HZ4DM72EM57EGSQQPFQLUSJKIFR6IQ5JKEKZTX77AAAAAAAAAAAAMWWBC",
+      "pqAlgorithm": "ML-DSA-44 (FIPS 204)",
+      "pqPubkeyBytes": 1312,
+      "pqPubkeySha256": "3dcf7c8d2508fcd46fbcc99812b2b4a23121d7b8097625eb5d8017e985e6a375",
+      "perTxLimitStroops": "20000000",
+      "perTxLimitXlm": "2",
+      "dailyLimitStroops": "100000000",
+      "dailyLimitXlm": "10",
+      "allowedMerchants": [
+        "GCADJQXGFEEA5ATLCCQUQ53GWWHSQR7UQAX557EOJOV62LVS7UC3C4SY"
+      ]
+    },
+    {
+      "agentId": 102,
+      "name": "Data Fetcher",
+      "muxedAddress": "WD2SN6EVR323HZ4DM72EM57EGSQQPFQLUSJKIFR6IQ5JKEKZTX77AAAAAAAAAAAAM3HSC",
+      "pqAlgorithm": "ML-DSA-44 (FIPS 204)",
+      "pqPubkeyBytes": 1312,
+      "pqPubkeySha256": "de7a4614d78471767c68ffc28c0f94acbc9c3a53fd265b9d8ee0d0b1c4177081",
+      "perTxLimitStroops": "10000000",
+      "perTxLimitXlm": "1",
+      "dailyLimitStroops": "50000000",
+      "dailyLimitXlm": "5",
+      "allowedMerchants": [
+        "GCADJQXGFEEA5ATLCCQUQ53GWWHSQR7UQAX557EOJOV62LVS7UC3C4SY"
+      ]
+    }
+  ],
+  "transactions": {
+    "uploadWasm": {
+      "txHash": "c001b46d8ef029b38b65357173bbae6bf8531f86d34d59d54d676a916ecec1b4",
+      "ledger": 6241759,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/c001b46d8ef029b38b65357173bbae6bf8531f86d34d59d54d676a916ecec1b4"
+    },
+    "deployContract": {
+      "txHash": "470ad828d45e270f6325281bda4030b6545a8837e720187bc9b81ea4107add00",
+      "ledger": 6241760,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/470ad828d45e270f6325281bda4030b6545a8837e720187bc9b81ea4107add00"
+    },
+    "init": {
+      "txHash": "e1af2f92c2d281ddc4f876c91edda859f3dbe2e293e0ca4263d667b9bd2e0735",
+      "ledger": 6241761,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/e1af2f92c2d281ddc4f876c91edda859f3dbe2e293e0ca4263d667b9bd2e0735"
+    },
+    "deposit": {
+      "txHash": "5d1f9e7ca5f044c41fcd160b4991cc43576c61e59a2a6c4e0413e8582a0dbd1c",
+      "ledger": 6241762,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/5d1f9e7ca5f044c41fcd160b4991cc43576c61e59a2a6c4e0413e8582a0dbd1c"
+    },
+    "registerAgent101": {
+      "txHash": "872f1ee1432caf9a1d1d85858d8f8c36672f6d76a7ec0158a7a931fe29c396f1",
+      "ledger": 6241763,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/872f1ee1432caf9a1d1d85858d8f8c36672f6d76a7ec0158a7a931fe29c396f1"
+    },
+    "registerAgent102": {
+      "txHash": "ceaffa3014cfd7044c3134d4b11aac9f1958ecd296598f64b87fb7ed283d14b5",
+      "ledger": 6241764,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/ceaffa3014cfd7044c3134d4b11aac9f1958ecd296598f64b87fb7ed283d14b5"
+    },
+    "payX402AuthorizedMlDsa44": {
+      "txHash": "8cf11aed05734bbe5e9f934f52bd90897ff3ac7ff82126f5d5815e33a14d15f7",
+      "agentId": 101,
+      "amountXlm": "0.5",
+      "context": "bellguard-p30-v1",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/8cf11aed05734bbe5e9f934f52bd90897ff3ac7ff82126f5d5815e33a14d15f7"
+    },
+    "circuitBreakerToggle": {
+      "txHash": "e17ec704bf9f1eff90a38bfdbaf9c3e73fcb74fb811ff12b9cbb24de8683f13f",
+      "agentId": 102,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/e17ec704bf9f1eff90a38bfdbaf9c3e73fcb74fb811ff12b9cbb24de8683f13f"
+    }
+  },
+  "verification": {
+    "githubActionsWorkflowRun": "https://github.com/liaojunkainiuboyi/bellguard-stellar/actions/runs/49232706534",
+    "rustUnitTests": "10 passed, 0 failed (0.37s)",
+    "wasmBytes": 13166,
+    "liveTestnetE2e": "6/6 assertions passed (authorized_x402, over_per_tx_limit, rogue_merchant, tampered_mldsa_sig, circuit_breaker_#102, http_402_challenge)"
+  }
+}
