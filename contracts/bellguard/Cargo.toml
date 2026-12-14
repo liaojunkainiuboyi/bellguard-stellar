@@ -1,1 +1,26 @@
-# init
+[package]
+name = "bellguard"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "BellGuard — Stellar Protocol 30 Post-Quantum (CAP-87 ML-DSA-44) & CAP-84 Muxed AI Agent Policy Vault"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+soroban-sdk = "30.0.0"
+
+[dev-dependencies]
+soroban-sdk = { version = "30.0.0", features = ["testutils"] }
+ml-dsa = { version = "0.1.1", default-features = false, features = ["alloc"] }
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true
