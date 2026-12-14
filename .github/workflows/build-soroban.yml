@@ -1,1 +1,73 @@
-# init
+name: Build & Test Soroban Protocol 30 WASM
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  soroban-wasm:
+    name: Test & Build BellGuardVault (Protocol 30)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust stable with wasm32v1-none target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32v1-none
+
+      - name: Generate Cargo.lock if absent
+        working-directory: contracts/bellguard
+        run: test -f Cargo.lock || cargo generate-lockfile
+
+      - name: Cache Cargo registry and build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: contracts/bellguard -> target
+
+      - name: Install stellar-cli v30.0.1
+        run: |
+          mkdir -p "$HOME/.local/bin" /tmp/stellar-cli-unpack
+          curl -fsSL "https://github.com/stellar/stellar-cli/releases/download/v30.0.1/stellar-cli-30.0.1-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C /tmp/stellar-cli-unpack
+          BIN_PATH=$(find /tmp/stellar-cli-unpack -type f -name stellar | head -n 1)
+          test -n "$BIN_PATH"
+          cp "$BIN_PATH" "$HOME/.local/bin/stellar"
+          chmod +x "$HOME/.local/bin/stellar"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/stellar" --version
+          rustc --version
+          cargo --version
+
+      - name: Run Rust unit tests (CAP-87 ML-DSA-44 + CAP-84 Muxed + Policy Vault)
+        working-directory: contracts/bellguard
+        run: cargo test -- --nocapture
+
+      - name: Build optimized Protocol 30 WASM
+        working-directory: contracts/bellguard
+        run: stellar contract build
+
+      - name: Verify WASM size, SHA-256, and contract interface spec
+        run: |
+          WASM_PATH="contracts/bellguard/target/wasm32v1-none/release/bellguard.wasm"
+          test -s "$WASM_PATH"
+          WASM_BYTES=$(wc -c < "$WASM_PATH")
+          echo "Compiled WASM size: ${WASM_BYTES} bytes"
+          sha256sum "$WASM_PATH"
+          if [ "$WASM_BYTES" -gt 65536 ]; then
+            echo "ERROR: WASM binary (${WASM_BYTES} bytes) exceeds 64 KiB budget"
+            exit 1
+          fi
+          stellar contract info env-meta --wasm "$WASM_PATH"
+          stellar contract info interface --wasm "$WASM_PATH"
+
+      - name: Upload compiled WASM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bellguard-wasm
+          path: contracts/bellguard/target/wasm32v1-none/release/bellguard.wasm
+          if-no-files-found: error
+          retention-days: 30
