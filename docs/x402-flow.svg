@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-labelledby="flow-title flow-desc">
+  <title id="flow-title">BellGuard x402 160-Byte Payload Layout and Deterministic Defense Swimlane Flow</title>
+  <desc id="flow-desc">Diagram showing the exact 160-byte domain-separated ML-DSA-44 signing payload layout and comparing the Valid x402 Settlement path returning HTTP 200 against 4 deterministic Soroban Protocol 30 defense paths: ExceedsPerTxLimit #6, MerchantNotAllowed #5, AgentPaused #4, and CAP-87 ml_dsa_44_verify Host Panic.</desc>
+
+  <defs>
+    <linearGradient id="flowBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="50%" stop-color="#0a101b"/>
+      <stop offset="100%" stop-color="#06090f"/>
+    </linearGradient>
+
+    <linearGradient id="boxDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#101827"/>
+      <stop offset="100%" stop-color="#0b111c"/>
+    </linearGradient>
+
+    <linearGradient id="okTrack" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.03"/>
+    </linearGradient>
+
+    <linearGradient id="defTrack" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0.05"/>
+    </linearGradient>
+
+    <pattern id="flowGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1e293b" stroke-width="0.55" stroke-opacity="0.32"/>
+    </pattern>
+
+    <marker id="arrEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#fb7185"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="540" fill="url(#flowBg)"/>
+  <rect width="1200" height="540" fill="url(#flowGrid)"/>
+
+  <!-- Header -->
+  <g transform="translate(32, 16)">
+    <rect x="0" y="3" width="8" height="34" rx="3" fill="#a78bfa"/>
+    <text x="18" y="19" fill="#f8fafc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="800" letter-spacing="0.4">BELLGUARD · 160-BYTE SIGNING PAYLOAD &amp; x402 SETTLEMENT vs. DEFENSE PATHS</text>
+    <text x="18" y="36" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12">NIST FIPS 204 ML-DSA-44 (1,312 B PK · 2,420 B Sig · Context &quot;bellguard-p30-v1&quot;) + CAP-84 W... Routing on Soroban Protocol 30</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- TOP SECTION: EXACT 160-BYTE DOMAIN-SEPARATED PAYLOAD LAYOUT           -->
+  <!-- ===================================================================== -->
+  <g transform="translate(32, 60)">
+    <rect x="0" y="0" width="1136" height="108" rx="10" fill="url(#boxDark)" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="16" y="21" fill="#e2e8f0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">EXACT 160-BYTE DOMAIN-SEPARATED PAYLOAD LAYOUT</text>
+    <text x="348" y="21" fill="#94a3b8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11">(build_payment_message in lib.rs == buildX402SigningPayload in bellguard.mjs)</text>
+    <rect x="926" y="6" width="194" height="20" rx="5" fill="#1e1538" stroke="#a78bfa" stroke-width="1"/>
+    <text x="1023" y="20" text-anchor="middle" fill="#ddd6fe" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.2" font-weight="700">ML-DSA-44 -&gt; 2,420B SIG</text>
+
+    <!-- 7 Byte Segments across x=16..1120 (total 1104px: 176+176+176+122+138+122+170 + 6*4 = 1104) -->
+    <g transform="translate(16, 32)">
+      <!-- [0..32] network_id -->
+      <rect x="0" y="0" width="176" height="64" rx="6" fill="#091a2a" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="88" y="17" text-anchor="middle" fill="#7dd3fc" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">[0..32] · 32 B</text>
+      <text x="88" y="36" text-anchor="middle" fill="#f8fafc" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700">network_id</text>
+      <text x="88" y="53" text-anchor="middle" fill="#94a3b8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="9.6">SHA-256(passphrase)</text>
+
+      <!-- [32..64] vault_hash -->
+      <rect x="180" y="0" width="176" height="64" rx="6" fill="#091a2a" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="268" y="17" text-anchor="middle" fill="#7dd3fc" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">[32..64] · 32 B</text>
+      <text x="268" y="36" text-anchor="middle" fill="#f8fafc" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700">vault_hash</text>
+      <text x="268" y="53" text-anchor="middle" fill="#94a3b8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="9.6">SHA-256(XDR(vault))</text>
+
+      <!-- [64..96] merchant_hash -->
+      <rect x="360" y="0" width="176" height="64" rx="6" fill="#091a2a" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="448" y="17" text-anchor="middle" fill="#7dd3fc" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">[64..96] · 32 B</text>
+      <text x="448" y="36" text-anchor="middle" fill="#f8fafc" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700">merchant_hash</text>
+      <text x="448" y="53" text-anchor="middle" fill="#94a3b8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="9.6">SHA-256(XDR(merchant))</text>
+
+      <!-- [96..104] agent_id -->
+      <rect x="540" y="0" width="122" height="64" rx="6" fill="#191330" stroke="#a78bfa" stroke-width="1.2"/>
+      <text x="601" y="17" text-anchor="middle" fill="#c4b5fd" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">[96..104] · 8 B</text>
+      <text x="601" y="36" text-anchor="middle" fill="#f8fafc" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700">agent_id</text>
+      <text x="601" y="53" text-anchor="middle" fill="#94a3b8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="9.6">u64 BE (CAP-84)</text>
+
+      <!-- [104..120] amount -->
+      <rect x="666" y="0" width="138" height="64" rx="6" fill="#06241b" stroke="#10b981" stroke-width="1.2"/>
+      <text x="735" y="17" text-anchor="middle" fill="#6ee7b7" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">[104..120] · 16 B</text>
+      <text x="735" y="36" text-anchor="middle" fill="#f8fafc" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700">amount</text>
+      <text x="735" y="53" text-anchor="middle" fill="#94a3b8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="9.6">i128 BE (stroops)</text>
+
+      <!-- [120..128] nonce -->
+      <rect x="808" y="0" width="122" height="64" rx="6" fill="#261a07" stroke="#f59e0b" stroke-width="1.2"/>
+      <text x="869" y="17" text-anchor="middle" fill="#fcd34d" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">[120..128] · 8 B</text>
+      <text x="869" y="36" text-anchor="middle" fill="#f8fafc" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700">nonce</text>
+      <text x="869" y="53" text-anchor="middle" fill="#94a3b8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="9.6">u64 BE monotonic</text>
+
+      <!-- [128..160] resource_hash -->
+      <rect x="934" y="0" width="170" height="64" rx="6" fill="#191330" stroke="#a78bfa" stroke-width="1.2"/>
+      <text x="1019" y="17" text-anchor="middle" fill="#c4b5fd" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">[128..160] · 32 B</text>
+      <text x="1019" y="36" text-anchor="middle" fill="#f8fafc" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700">resource_hash</text>
+      <text x="1019" y="53" text-anchor="middle" fill="#94a3b8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="9.6">SHA-256(x402 URL)</text>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- SWIMLANE ACTORS AND LIFELINES                                         -->
+  <!-- ===================================================================== -->
+  <!-- Lane Centers: L1=145, L2=430, L3=755, L4=1048 -->
+  <g transform="translate(0, 178)">
+    <!-- Actor Headers -->
+    <rect x="32" y="0" width="226" height="34" rx="7" fill="#0c1524" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="145" y="21" text-anchor="middle" fill="#7dd3fc" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11.5" font-weight="700">AI Sub-Agent (CAP-84 W...)</text>
+
+    <rect x="317" y="0" width="226" height="34" rx="7" fill="#0c1524" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="430" y="21" text-anchor="middle" fill="#fcd34d" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11.5" font-weight="700">x402 API (/api/x402/intel)</text>
+
+    <rect x="630" y="0" width="250" height="34" rx="7" fill="#0c1524" stroke="#a78bfa" stroke-width="1.2"/>
+    <text x="755" y="21" text-anchor="middle" fill="#ddd6fe" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11.5" font-weight="700">BellGuardVault (Soroban P30)</text>
+
+    <rect x="928" y="0" width="240" height="34" rx="7" fill="#0c1524" stroke="#10b981" stroke-width="1.2"/>
+    <text x="1048" y="21" text-anchor="middle" fill="#6ee7b7" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11.5" font-weight="700">Native XLM SAC / Merchant</text>
+
+    <!-- Lifelines -->
+    <line x1="145" y1="34" x2="145" y2="346" stroke="#334155" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <line x1="430" y1="34" x2="430" y2="346" stroke="#334155" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <line x1="755" y1="34" x2="755" y2="346" stroke="#475569" stroke-width="1.8" stroke-dasharray="4 4"/>
+    <line x1="1048" y1="34" x2="1048" y2="346" stroke="#334155" stroke-width="1.4" stroke-dasharray="4 4"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- TRACK A: VALID x402 SETTLEMENT PATH (HTTP 200)                        -->
+  <!-- ===================================================================== -->
+  <g transform="translate(32, 220)">
+    <rect x="0" y="0" width="1136" height="134" rx="9" fill="url(#okTrack)" stroke="#10b981" stroke-width="1.2" stroke-opacity="0.65"/>
+    <rect x="10" y="8" width="286" height="20" rx="4" fill="#052e22" stroke="#10b981" stroke-width="0.9"/>
+    <text x="153" y="22" text-anchor="middle" fill="#34d399" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">VALID x402 SETTLEMENT PATH -&gt; HTTP 200 OK</text>
+
+    <!-- Step 1: GET and 402 Challenge (L1=113, L2=398, L3=723, L4=1016 relative to x=32) -->
+    <line x1="113" y1="40" x2="390" y2="40" stroke="#38bdf8" stroke-width="1.7" marker-end="url(#arrSky)"/>
+    <text x="252" y="35" text-anchor="middle" fill="#bae6fd" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">1. GET /api/x402/intel</text>
+
+    <line x1="398" y1="58" x2="121" y2="58" stroke="#f59e0b" stroke-width="1.7" marker-end="url(#arrGold)"/>
+    <text x="256" y="54" text-anchor="middle" fill="#fde68a" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">2. HTTP 402 (0.5 XLM, merchant, resource_hash)</text>
+
+    <!-- Step 3: ML-DSA-44 Sign + pay_x402 to BellGuardVault -->
+    <line x1="113" y1="82" x2="715" y2="82" stroke="#a78bfa" stroke-width="1.9" marker-end="url(#arrViolet)"/>
+    <rect x="184" y="67" width="462" height="15" rx="3" fill="#0a101b"/>
+    <text x="415" y="78" text-anchor="middle" fill="#ddd6fe" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10" font-weight="600">3. pay_x402(WD2SN6...MWWBC, merchant, 0.5 XLM, nonce, hash, sig_2420B)</text>
+
+    <!-- Step 4: Policy + CAP-87 Verify -> SAC Settlement -->
+    <line x1="723" y1="98" x2="1008" y2="98" stroke="#10b981" stroke-width="1.9" marker-end="url(#arrEmerald)"/>
+    <rect x="742" y="83" width="252" height="15" rx="3" fill="#06281e"/>
+    <text x="868" y="94" text-anchor="middle" fill="#6ee7b7" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="9.8" font-weight="700">4. Guard + CAP-87 OK -&gt; SAC 0.5 XLM</text>
+
+    <!-- Step 5: Verify Receipt and Return HTTP 200 -->
+    <line x1="723" y1="118" x2="406" y2="118" stroke="#10b981" stroke-width="1.7" marker-end="url(#arrEmerald)"/>
+    <text x="564" y="113" text-anchor="middle" fill="#6ee7b7" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="9.8">5a. x402_pay Event (Tx 8cf11aed...15f7)</text>
+
+    <line x1="398" y1="118" x2="121" y2="118" stroke="#10b981" stroke-width="1.9" marker-end="url(#arrEmerald)"/>
+    <rect x="150" y="104" width="222" height="16" rx="4" fill="#052e22" stroke="#10b981" stroke-width="0.8"/>
+    <text x="261" y="115" text-anchor="middle" fill="#34d399" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10" font-weight="700">5b. HTTP 200 + Intel Payload</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- TRACK B: 4 DETERMINISTIC ON-CHAIN DEFENSE PATHS                       -->
+  <!-- ===================================================================== -->
+  <g transform="translate(32, 364)">
+    <rect x="0" y="0" width="1136" height="162" rx="9" fill="url(#defTrack)" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.65"/>
+    <rect x="10" y="8" width="388" height="20" rx="4" fill="#2b1608" stroke="#f59e0b" stroke-width="0.9"/>
+    <text x="204" y="22" text-anchor="middle" fill="#fcd34d" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5" font-weight="700">4 DETERMINISTIC DEFENSE PATHS (ATOMIC REVERT · 0 XLM MOVED)</text>
+
+    <!-- Defense 1: ExceedsPerTxLimit #6 -->
+    <line x1="113" y1="46" x2="606" y2="46" stroke="#fb7185" stroke-width="1.6" marker-end="url(#arrRed)"/>
+    <text x="355" y="41" text-anchor="middle" fill="#fecdd3" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">Attempt: amount (5 XLM) &gt; per_tx_limit (2 XLM)</text>
+    <rect x="614" y="34" width="246" height="22" rx="5" fill="#2c0b14" stroke="#fb7185" stroke-width="1"/>
+    <text x="737" y="49" text-anchor="middle" fill="#fda4af" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.3" font-weight="700">REJECT: ExceedsPerTxLimit (#6)</text>
+
+    <!-- Defense 2: MerchantNotAllowed #5 -->
+    <line x1="113" y1="77" x2="606" y2="77" stroke="#fb7185" stroke-width="1.6" marker-end="url(#arrRed)"/>
+    <text x="355" y="72" text-anchor="middle" fill="#fecdd3" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">Attempt: pay rogue recipient (GBJ57Q...KLKJ)</text>
+    <rect x="614" y="65" width="246" height="22" rx="5" fill="#2c0b14" stroke="#fb7185" stroke-width="1"/>
+    <text x="737" y="80" text-anchor="middle" fill="#fda4af" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.3" font-weight="700">REJECT: MerchantNotAllowed (#5)</text>
+
+    <!-- Defense 3: AgentPaused #4 -->
+    <line x1="113" y1="108" x2="606" y2="108" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#arrGold)"/>
+    <text x="355" y="103" text-anchor="middle" fill="#fde68a" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">Attempt: spend while circuit breaker paused (#102)</text>
+    <rect x="614" y="96" width="246" height="22" rx="5" fill="#291a05" stroke="#f59e0b" stroke-width="1"/>
+    <text x="737" y="111" text-anchor="middle" fill="#fcd34d" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.3" font-weight="700">REJECT: AgentPaused (#4)</text>
+
+    <!-- Defense 4: CAP-87 ml_dsa_44_verify Host Panic -->
+    <line x1="113" y1="139" x2="606" y2="139" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#arrViolet)"/>
+    <text x="355" y="134" text-anchor="middle" fill="#ddd6fe" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">Attempt: 1-byte tampered 2,420B ML-DSA-44 sig</text>
+    <rect x="614" y="127" width="246" height="24" rx="5" fill="#1f1238" stroke="#a78bfa" stroke-width="1.2"/>
+    <text x="737" y="143" text-anchor="middle" fill="#e9d5ff" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="9.8" font-weight="700">CAP-87 ml_dsa_44_verify Host Panic</text>
+
+    <!-- Treasury Shield Box on Lane 4 -->
+    <g transform="translate(888, 34)">
+      <rect x="0" y="0" width="232" height="117" rx="8" fill="#071a15" stroke="#10b981" stroke-width="1.3" stroke-dasharray="5 3"/>
+      <text x="116" y="30" text-anchor="middle" fill="#34d399" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="800">VAULT TREASURY SAFE</text>
+      <text x="116" y="53" text-anchor="middle" fill="#cbd5e1" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5">0 Stroops Transferred</text>
+      <text x="116" y="73" text-anchor="middle" fill="#94a3b8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">Nonce Unchanged</text>
+      <text x="116" y="93" text-anchor="middle" fill="#fcd34d" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">x402 Stays Locked (402)</text>
+    </g>
+  </g>
+</svg>

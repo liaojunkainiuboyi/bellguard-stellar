@@ -4,11 +4,15 @@
 
 > Built for **Stellar Hacks: Full Orbit** — combining native **NIST FIPS 204 ML-DSA-44** on-chain signature verification (`CAP-87`), **million-address muxed contract routing** (`CAP-84`), and programmable **AI agent spend guardrails** for autonomous **HTTP 402 (x402)** API settlement.
 
+[![Live Interactive Playground](https://img.shields.io/badge/Live%20Playground-GitHub%20Pages%20%E2%86%92-10b981?style=for-the-badge)](https://liaojunkainiuboyi.github.io/bellguard-stellar/)
 [![Build & Test Soroban P30](https://github.com/liaojunkainiuboyi/bellguard-stellar/actions/workflows/build-soroban.yml/badge.svg)](https://github.com/liaojunkainiuboyi/bellguard-stellar/actions/workflows/build-soroban.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
 [![Stellar Protocol](https://img.shields.io/badge/Stellar-Protocol%2030%20(Bell)-38bdf8.svg)](https://developers.stellar.org/)
 [![Post-Quantum](https://img.shields.io/badge/CAP--87-ML--DSA--44%20(FIPS%20204)-a78bfa.svg)](https://csrc.nist.gov/pubs/fips/204/final)
 [![CAP-84](https://img.shields.io/badge/CAP--84-Muxed%20W...%20Addresses-38bdf8.svg)](https://github.com/stellar/stellar-protocol)
+
+> **Try BellGuard Live in Your Browser (Zero Install):** [**https://liaojunkainiuboyi.github.io/bellguard-stellar/**](https://liaojunkainiuboyi.github.io/bellguard-stellar/)
+> Connects directly from your browser to live **Stellar Protocol 30 Testnet RPC** (`CD2SN6EVR323HZ4DM72EM57EGSQQPFQLUSJKIFR6IQ5JKEKZTX77AWFB`) for real-time vault balance, CAP-84 `W...` agent policies, and live on-chain transaction proofs — paired with a real in-browser **NIST FIPS 204 `ML-DSA-44`** (`@noble/post-quantum@0.8.0`) signing, tamper-rejection, and CAP-84 `W...` encoder/decoder sandbox.
 
 ---
 
@@ -28,6 +32,15 @@ In 2026, teams deploying fleets of autonomous AI agents (research bots, data fet
 ---
 
 ## Architecture Overview
+
+![BellGuard 3-Tier Architecture — CAP-87 ML-DSA-44 + CAP-84 Muxed Vault on Stellar Protocol 30](./docs/architecture.svg)
+
+### x402 Settlement & Deterministic Defense Flows
+
+![BellGuard 160-Byte Signing Payload and Deterministic Defense Flows](./docs/x402-flow.svg)
+
+<details>
+<summary>ASCII Architecture Diagram (Plain Text)</summary>
 
 ```text
 +------------------------------------------------------------------------------+
@@ -65,6 +78,8 @@ In 2026, teams deploying fleets of autonomous AI agents (research bots, data fet
 |                      + emit on-chain x402_pay receipt event                  |
 +------------------------------------------------------------------------------+
 ```
+
+</details>
 
 ---
 

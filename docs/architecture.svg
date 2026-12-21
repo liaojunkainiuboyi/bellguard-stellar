@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">BellGuard 3-Tier Stellar Protocol 30 Architecture</title>
+  <desc id="arch-desc">Three-tier architecture diagram showing the Live GitHub Pages Interactive Console, the Autonomous AI Agent and x402 Facilitator using NIST FIPS 204 ML-DSA-44, and the Live Stellar Protocol 30 Soroban Contract executing CAP-84 W... routing, Policy Guardrails, CAP-87 ml_dsa_44_verify, and Native XLM SAC settlement.</desc>
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06090f"/>
+      <stop offset="55%" stop-color="#090e18"/>
+      <stop offset="100%" stop-color="#06090f"/>
+    </linearGradient>
+
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f1726"/>
+      <stop offset="100%" stop-color="#0a101b"/>
+    </linearGradient>
+
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111a2b"/>
+      <stop offset="100%" stop-color="#0c121d"/>
+    </linearGradient>
+
+    <linearGradient id="tier1Accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+
+    <linearGradient id="tier2Accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+
+    <linearGradient id="tier3Accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+
+    <pattern id="subtleGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="0.6" stroke-opacity="0.35"/>
+    </pattern>
+
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="680" fill="url(#bgGrad)"/>
+  <rect width="1200" height="680" fill="url(#subtleGrid)"/>
+
+  <!-- Header -->
+  <g transform="translate(36, 20)">
+    <rect x="0" y="4" width="10" height="42" rx="3" fill="url(#tier3Accent)"/>
+    <text x="22" y="22" fill="#f8fafc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="0.6">BELLGUARD · 3-TIER STELLAR PROTOCOL 30 (&quot;BELL&quot;) ARCHITECTURE</text>
+    <text x="22" y="43" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500">Post-Quantum (CAP-87 ML-DSA-44) + Multiplexed (CAP-84 W...) AI Agent Policy Vault &amp; Autonomous x402 Facilitator</text>
+
+    <!-- Protocol Badges -->
+    <g transform="translate(768, 4)">
+      <rect x="0" y="0" width="118" height="26" rx="13" fill="#06281e" stroke="#10b981" stroke-width="1.2"/>
+      <circle cx="15" cy="13" r="4" fill="#10b981"/>
+      <text x="26" y="17" fill="#6ee7b7" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700">P30 TESTNET</text>
+
+      <rect x="126" y="0" width="116" height="26" rx="13" fill="#1b1433" stroke="#a78bfa" stroke-width="1.2"/>
+      <text x="184" y="17" text-anchor="middle" fill="#ddd6fe" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700">CAP-87 FIPS</text>
+
+      <rect x="250" y="0" width="110" height="26" rx="13" fill="#0b2236" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="305" y="17" text-anchor="middle" fill="#bae6fd" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700">CAP-84 W...</text>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- TIER 1: LIVE GITHUB PAGES INTERACTIVE CONSOLE                         -->
+  <!-- ===================================================================== -->
+  <g transform="translate(36, 78)">
+    <rect x="0" y="0" width="1128" height="146" rx="12" fill="url(#panelGrad)" stroke="#1e3a5f" stroke-width="1.5"/>
+    <rect x="0" y="0" width="1128" height="4" rx="2" fill="url(#tier1Accent)"/>
+
+    <!-- Tier 1 Header -->
+    <rect x="18" y="14" width="68" height="22" rx="5" fill="#0b253a" stroke="#38bdf8" stroke-width="1"/>
+    <text x="52" y="29" text-anchor="middle" fill="#38bdf8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700">TIER 1</text>
+    <text x="98" y="29" fill="#f1f5f9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Live GitHub Pages Interactive Console &amp; Judge Telemetry Dashboard</text>
+
+    <rect x="658" y="12" width="452" height="26" rx="6" fill="#06090f" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.65"/>
+    <text x="884" y="29" text-anchor="middle" fill="#7dd3fc" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11.5" font-weight="600">https://liaojunkainiuboyi.github.io/bellguard-stellar/</text>
+
+    <!-- Card 1.1 -->
+    <g transform="translate(18, 48)">
+      <rect x="0" y="0" width="352" height="84" rx="8" fill="url(#cardGrad)" stroke="#1e293b" stroke-width="1.2"/>
+      <text x="14" y="22" fill="#38bdf8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Live Testnet RPC Telemetry (Zero Install)</text>
+      <text x="14" y="42" fill="#cbd5e1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">Queries Soroban Testnet RPC directly from browser:</text>
+      <text x="14" y="60" fill="#94a3b8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5">get_stats() · get_agent(101|102) · XLM SAC balance</text>
+      <text x="14" y="75" fill="#10b981" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">Explicit Mode Badge: TESTNET LIVE vs LOCAL SIM</text>
+    </g>
+
+    <!-- Card 1.2 -->
+    <g transform="translate(388, 48)">
+      <rect x="0" y="0" width="352" height="84" rx="8" fill="url(#cardGrad)" stroke="#1e293b" stroke-width="1.2"/>
+      <text x="14" y="22" fill="#38bdf8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">CAP-84 W... Virtual Sub-Agent Fleet Cards</text>
+      <text x="14" y="42" fill="#cbd5e1" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.8">#101 Research Bot : WD2SN6...MWWBC (2/10 XLM)</text>
+      <text x="14" y="59" fill="#cbd5e1" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.8">#102 Data Fetcher : WD2SN6...M3HSC (1/5 XLM)</text>
+      <text x="14" y="75" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">1,312B ML-DSA-44 PK SHA-256 · Nonce · Circuit Breaker</text>
+    </g>
+
+    <!-- Card 1.3 -->
+    <g transform="translate(758, 48)">
+      <rect x="0" y="0" width="352" height="84" rx="8" fill="url(#cardGrad)" stroke="#1e293b" stroke-width="1.2"/>
+      <text x="14" y="22" fill="#10b981" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">4 One-Click Scenarios &amp; Proof Explorer</text>
+      <text x="14" y="42" fill="#cbd5e1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">1 Valid PQ x402 Settlement + 3 Attack Simulations</text>
+      <text x="14" y="59" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Live cryptographic audit stream &amp; clickable links:</text>
+      <text x="14" y="75" fill="#7dd3fc" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.2">stellar.expert/explorer/testnet/tx/8cf11aed...15f7</text>
+    </g>
+  </g>
+
+  <!-- Connectors: Tier 1 <-> Tier 2 -->
+  <g>
+    <line x1="360" y1="224" x2="360" y2="258" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+    <rect x="132" y="231" width="218" height="20" rx="4" fill="#0c121d" stroke="#1e293b" stroke-width="1"/>
+    <text x="241" y="245" text-anchor="middle" fill="#7dd3fc" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.2">Trigger x402 / Policy Scenario</text>
+
+    <line x1="840" y1="260" x2="840" y2="226" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+    <rect x="850" y="231" width="248" height="20" rx="4" fill="#0c121d" stroke="#1e293b" stroke-width="1"/>
+    <text x="974" y="245" text-anchor="middle" fill="#6ee7b7" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.2">Audit Receipt + HTTP 200 Intel</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- TIER 2: AUTONOMOUS AI AGENT AND x402 FACILITATOR                      -->
+  <!-- ===================================================================== -->
+  <g transform="translate(36, 262)">
+    <rect x="0" y="0" width="1128" height="154" rx="12" fill="url(#panelGrad)" stroke="#3b2d66" stroke-width="1.5"/>
+    <rect x="0" y="0" width="1128" height="4" rx="2" fill="url(#tier2Accent)"/>
+
+    <!-- Tier 2 Header -->
+    <rect x="18" y="14" width="68" height="22" rx="5" fill="#1d1536" stroke="#a78bfa" stroke-width="1"/>
+    <text x="52" y="29" text-anchor="middle" fill="#c4b5fd" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700">TIER 2</text>
+    <text x="98" y="29" fill="#f1f5f9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Autonomous AI Agent Runtime &amp; HTTP 402 (x402) Facilitator</text>
+
+    <rect x="682" y="12" width="428" height="26" rx="6" fill="#06090f" stroke="#a78bfa" stroke-width="1" stroke-opacity="0.6"/>
+    <text x="896" y="29" text-anchor="middle" fill="#ddd6fe" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="600">@noble/post-quantum@0.8.0 · @stellar/stellar-sdk@17.5.0</text>
+
+    <!-- Left Box: Autonomous AI Agent Signer -->
+    <g transform="translate(18, 48)">
+      <rect x="0" y="0" width="458" height="92" rx="8" fill="url(#cardGrad)" stroke="#4c1d95" stroke-width="1.2"/>
+      <text x="16" y="22" fill="#c4b5fd" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Autonomous AI Sub-Agent Post-Quantum Signer</text>
+      <text x="16" y="42" fill="#e2e8f0" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11">• ML-DSA-44 (FIPS 204): 1,312 B PK · 2,420 B Signature</text>
+      <text x="16" y="60" fill="#cbd5e1" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11">• 160-Byte Domain-Separated Payload (ctx: &quot;bellguard-p30-v1&quot;)</text>
+      <text x="16" y="78" fill="#7dd3fc" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11">• CAP-84 Encoding: StrKey.encodeMuxedContract(C..., u64)</text>
+    </g>
+
+    <!-- Middle x402 Handshake Arrows -->
+    <g transform="translate(484, 54)">
+      <line x1="154" y1="22" x2="8" y2="22" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowAmber)"/>
+      <rect x="14" y="2" width="134" height="16" rx="4" fill="#271a05" stroke="#f59e0b" stroke-width="0.8"/>
+      <text x="81" y="13" text-anchor="middle" fill="#fcd34d" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="9.8" font-weight="700">1. HTTP 402 Invoice</text>
+
+      <line x1="6" y1="62" x2="152" y2="62" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+      <rect x="10" y="68" width="142" height="16" rx="4" fill="#05291e" stroke="#10b981" stroke-width="0.8"/>
+      <text x="81" y="79" text-anchor="middle" fill="#6ee7b7" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="9.8" font-weight="700">4. Proof -&gt; HTTP 200</text>
+    </g>
+
+    <!-- Right Box: x402 Facilitator and Paid Resource -->
+    <g transform="translate(652, 48)">
+      <rect x="0" y="0" width="458" height="92" rx="8" fill="url(#cardGrad)" stroke="#78350f" stroke-width="1.2"/>
+      <text x="16" y="22" fill="#fcd34d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">x402 Facilitator &amp; Protected API (/api/x402/intel)</text>
+      <text x="16" y="42" fill="#e2e8f0" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11">• Challenges unauthenticated calls with HTTP 402 + invoice</text>
+      <text x="16" y="60" fill="#cbd5e1" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11">• Broadcasts pay_x402(W..., sig2420) via Soroban RPC</text>
+      <text x="16" y="78" fill="#6ee7b7" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11">• Verifies on-chain x402_pay event -&gt; unlocks HTTP 200</text>
+    </g>
+  </g>
+
+  <!-- Connectors: Tier 2 <-> Tier 3 -->
+  <g>
+    <line x1="360" y1="416" x2="360" y2="452" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrowPurple)"/>
+    <rect x="52" y="423" width="298" height="20" rx="4" fill="#0c121d" stroke="#1e293b" stroke-width="1"/>
+    <text x="201" y="437" text-anchor="middle" fill="#ddd6fe" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">Soroban RPC: pay_x402(W..., 160B, 2420B sig)</text>
+
+    <line x1="840" y1="454" x2="840" y2="418" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+    <rect x="850" y="423" width="298" height="20" rx="4" fill="#0c121d" stroke="#1e293b" stroke-width="1"/>
+    <text x="999" y="437" text-anchor="middle" fill="#6ee7b7" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">Ledger Finality + x402_pay Contract Event</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- TIER 3: LIVE STELLAR PROTOCOL 30 SOROBAN CONTRACT                     -->
+  <!-- ===================================================================== -->
+  <g transform="translate(36, 456)">
+    <rect x="0" y="0" width="1128" height="204" rx="12" fill="url(#panelGrad)" stroke="#0f5132" stroke-width="1.6"/>
+    <rect x="0" y="0" width="1128" height="4" rx="2" fill="url(#tier3Accent)"/>
+
+    <!-- Tier 3 Header -->
+    <rect x="18" y="14" width="68" height="22" rx="5" fill="#062c21" stroke="#10b981" stroke-width="1"/>
+    <text x="52" y="29" text-anchor="middle" fill="#34d399" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700">TIER 3</text>
+    <text x="98" y="29" fill="#f1f5f9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Stellar Protocol 30 Soroban Contract (BellGuardVault · soroban-sdk v30.0.0)</text>
+
+    <rect x="614" y="12" width="496" height="26" rx="6" fill="#06090f" stroke="#10b981" stroke-width="1" stroke-opacity="0.7"/>
+    <text x="862" y="29" text-anchor="middle" fill="#6ee7b7" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700">CD2SN6EVR323HZ4DM72EM57EGSQQPFQLUSJKIFR6IQ5JKEKZTX77AWFB</text>
+
+    <!-- Stage 1: CAP-84 W... Routing -->
+    <g transform="translate(18, 52)">
+      <rect x="0" y="0" width="250" height="136" rx="9" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.3"/>
+      <rect x="12" y="12" width="226" height="22" rx="4" fill="#0b253a"/>
+      <text x="125" y="27" text-anchor="middle" fill="#7dd3fc" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11.2" font-weight="700">1. CAP-84 W... ROUTING</text>
+      <text x="14" y="52" fill="#e2e8f0" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.6">agent_muxed: MuxedAddress</text>
+      <text x="14" y="71" fill="#cbd5e1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">• Verifies base vault C... target</text>
+      <text x="14" y="89" fill="#cbd5e1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">• Extracts u64 sub-agent ID:</text>
+      <text x="22" y="107" fill="#38bdf8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5">#101, #102 ... up to 2^64</text>
+      <text x="14" y="125" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">1 shared treasury · 0 wallet sprawl</text>
+    </g>
+
+    <!-- Arrow 1 -> 2 -->
+    <line x1="270" y1="120" x2="292" y2="120" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+    <!-- Stage 2: Policy Guardrails -->
+    <g transform="translate(296, 52)">
+      <rect x="0" y="0" width="256" height="136" rx="9" fill="url(#cardGrad)" stroke="#f59e0b" stroke-width="1.3"/>
+      <rect x="12" y="12" width="232" height="22" rx="4" fill="#2a1c06"/>
+      <text x="128" y="27" text-anchor="middle" fill="#fcd34d" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11.2" font-weight="700">2. POLICY GUARDRAILS</text>
+      <text x="14" y="52" fill="#e2e8f0" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5">• active == true   (#4 Paused)</text>
+      <text x="14" y="70" fill="#e2e8f0" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5">• nonce == policy  (#9 Replay)</text>
+      <text x="14" y="88" fill="#e2e8f0" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5">• amt &lt;= per_tx    (#6 PerTx)</text>
+      <text x="14" y="106" fill="#e2e8f0" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5">• allowlisted      (#5 Merch)</text>
+      <text x="14" y="124" fill="#fcd34d" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5">• 24h rolling cap  (#7 Daily)</text>
+    </g>
+
+    <!-- Arrow 2 -> 3 -->
+    <line x1="554" y1="120" x2="576" y2="120" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowAmber)"/>
+
+    <!-- Stage 3: CAP-87 Native Post-Quantum Verify -->
+    <g transform="translate(580, 52)">
+      <rect x="0" y="0" width="268" height="136" rx="9" fill="url(#cardGrad)" stroke="#a78bfa" stroke-width="1.3"/>
+      <rect x="12" y="12" width="244" height="22" rx="4" fill="#21163d"/>
+      <text x="134" y="27" text-anchor="middle" fill="#ddd6fe" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11.2" font-weight="700">3. CAP-87 QUANTUM VERIFY</text>
+      <text x="14" y="52" fill="#c4b5fd" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.4">env.crypto().ml_dsa_44_verify(</text>
+      <text x="20" y="69" fill="#e2e8f0" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.2">&amp;pq_pubkey, &amp;msg_160,</text>
+      <text x="20" y="86" fill="#e2e8f0" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.2">&amp;pq_sig_2420, &amp;ctx</text>
+      <text x="14" y="103" fill="#c4b5fd" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.4">)</text>
+      <text x="14" y="124" fill="#fca5a5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4">1-byte tamper -&gt; Host Panic &amp; revert</text>
+    </g>
+
+    <!-- Arrow 3 -> 4 -->
+    <line x1="850" y1="120" x2="872" y2="120" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrowPurple)"/>
+
+    <!-- Stage 4: Native XLM SAC Settlement -->
+    <g transform="translate(876, 52)">
+      <rect x="0" y="0" width="234" height="136" rx="9" fill="url(#cardGrad)" stroke="#10b981" stroke-width="1.3"/>
+      <rect x="12" y="12" width="210" height="22" rx="4" fill="#062c21"/>
+      <text x="117" y="27" text-anchor="middle" fill="#6ee7b7" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11.2" font-weight="700">4. XLM SAC SETTLEMENT</text>
+      <text x="14" y="52" fill="#e2e8f0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Native XLM SAC Token:</text>
+      <text x="14" y="70" fill="#6ee7b7" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5">CDLZFC3SYJ...2HHGCYSC</text>
+      <text x="14" y="89" fill="#cbd5e1" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.4">transfer(vault -&gt; merchant)</text>
+      <text x="14" y="107" fill="#cbd5e1" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.4">nonce += 1 · spent += amt</text>
+      <text x="14" y="125" fill="#34d399" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.4">emit x402_pay receipt event</text>
+    </g>
+  </g>
+</svg>
