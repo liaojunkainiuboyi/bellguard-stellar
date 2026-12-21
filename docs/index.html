@@ -86,15 +86,15 @@
     <!-- Transparent Live vs Sandbox Architecture Strip -->
     <section class="trust-strip" aria-label="Execution Mode Transparency">
       <div class="trust-card trust-live">
-        <span class="trust-tag trust-tag-live">LIVE ON-CHAIN TESTNET</span>
+        <span class="trust-tag trust-tag-live">ON-CHAIN VERIFIED STATE</span>
         <div>
           <strong>Direct Browser -&gt; Stellar Protocol 30 RPC:</strong> Queries <code>soroban-testnet.stellar.org</code> live for <code>getHealth</code>, <code>getLatestLedger</code>, <code>get_stats()</code>, <code>get_agent(101/102)</code>, Native XLM SAC <code>balance()</code>, and on-chain <code>getTransaction()</code> verification.
         </div>
       </div>
       <div class="trust-card trust-sandbox">
-        <span class="trust-tag trust-tag-sandbox">IN-BROWSER FIPS 204 SANDBOX</span>
+        <span class="trust-tag trust-tag-sandbox">IN-BROWSER CAP-87 CRYPTO SIMULATION</span>
         <div>
-          <strong>Zero Secrets Held on GitHub Pages:</strong> Interactive x402 tests generate ephemeral browser keys &amp; run real <code>NIST FIPS 204 ML-DSA-44</code> (<code>@noble/post-quantum@0.8.0</code>) over the exact 160-byte domain-separated Soroban payload. Sandbox runs never fabricate Testnet tx hashes.
+          <strong>Zero Secrets Held on GitHub Pages:</strong> Interactive x402 tests generate ephemeral browser keys &amp; run real <code>NIST FIPS 204 ML-DSA-44</code> (<code>@noble/post-quantum@0.8.0</code>) over the exact 160-byte domain-separated Soroban payload. Simulation runs never fabricate Testnet tx hashes.
         </div>
       </div>
     </section>
@@ -484,15 +484,19 @@
         </div>
 
         <!-- Live Audit Receipt Stream -->
-        <div class="panel stream-panel" aria-label="In-Browser FIPS 204 Cryptographic Audit Stream">
+        <div class="panel stream-panel" aria-label="Cryptographic Audit Receipt Stream">
           <div class="panel-header">
             <div>
               <div class="panel-title-row">
                 <h2>Cryptographic Audit Receipt Stream</h2>
-                <span class="provenance-pill provenance-sandbox">SANDBOX TRACE</span>
+              </div>
+              <div class="provenance-legend" aria-label="Audit Receipt Provenance Legend">
+                <span class="provenance-pill provenance-onchain">ON-CHAIN VERIFIED STATE</span>
+                <span class="provenance-legend-sep">vs.</span>
+                <span class="provenance-pill provenance-simulation">IN-BROWSER CAP-87 CRYPTO SIMULATION</span>
               </div>
               <p class="panel-desc">
-                Full trace of each sandbox scenario: 160B domain-separated payload hex, real 2,420B ML-DSA-44 sign/verify timings, guard verdict, and unlocked x402 JSON.
+                Every x402 audit receipt card is stamped with its exact provenance: real Stellar Protocol 30 Testnet state &amp; confirmed txs vs. local in-browser NIST FIPS 204 ML-DSA-44 simulation runs (never broadcast).
               </p>
             </div>
             <div class="stream-actions">
@@ -506,9 +510,9 @@
               <div class="empty-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none"><path d="M12 3L20 6.5V12.5C20 17.2 16.6 21 12 22.5C7.4 21 4 17.2 4 12.5V6.5L12 3Z" stroke="currentColor" stroke-width="1.5"/><path d="M9 12L11 14L15.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
-              <div class="empty-title">Ready for In-Browser FIPS 204 ML-DSA-44 Execution</div>
+              <div class="empty-title">Audit Stream Ready — Syncing Live On-Chain Proof &amp; Browser Simulation</div>
               <p class="empty-sub">
-                Click any scenario button above to build the exact 160-byte Soroban payload, sign it with real NIST FIPS 204 ML-DSA-44 inside your browser, and inspect every cryptographic &amp; policy check.
+                Live Protocol 30 Testnet settlements appear stamped <strong>ON-CHAIN VERIFIED STATE</strong>. Click any scenario button above to run local NIST FIPS 204 ML-DSA-44 checks stamped <strong>IN-BROWSER CAP-87 CRYPTO SIMULATION</strong>.
               </p>
             </div>
           </div>

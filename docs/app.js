@@ -24,6 +24,8 @@ const X402_PAYLOAD_BYTES = 160;
 const STROOPS_PER_XLM = 10_000_000n;
 const SECONDS_PER_DAY = 86_400n;
 const X402_INTEL_PRICE_STROOPS = 5_000_000n; // 0.5 XLM
+const PROVENANCE_ONCHAIN_LABEL = 'ON-CHAIN VERIFIED STATE';
+const PROVENANCE_SIMULATION_LABEL = 'IN-BROWSER CAP-87 CRYPTO SIMULATION';
 
 const BELLGUARD_ERRORS = Object.freeze({
   1: { code: 1, name: 'AlreadyInitialized', message: 'Vault contract is already initialized' },
@@ -141,6 +143,7 @@ const dom = {
   proofE2eSummary: document.getElementById('proofE2eSummary'),
   proofTxTableBody: document.getElementById('proofTxTableBody'),
 
+  txVerifier: document.getElementById('txVerifier'),
   txVerifyForm: document.getElementById('txVerifyForm'),
   txHashInput: document.getElementById('txHashInput'),
   verifyTxBtn: document.getElementById('verifyTxBtn'),
@@ -773,8 +776,12 @@ async function verifyLiveTransaction(rawHash) {
       };
       dom.txVerifyResult.className = 'verifier-result ver-ok';
       dom.txVerifyResult.innerHTML = `
+        <div class="receipt-provenance-bar is-onchain">
+          <span class="receipt-provenance-badge">${PROVENANCE_ONCHAIN_LABEL}</span>
+          <span class="receipt-provenance-note mono">Soroban Protocol 30 RPC · ${rpcMs}ms</span>
+        </div>
         <div class="muxed-result-row">
-          <span class="verdict-pill settled">SOROBAN RPC CONFIRMED · SUCCESS</span>
+          <span class="verdict-pill onchain">SOROBAN RPC CONFIRMED · SUCCESS</span>
           <span class="mono" style="font-size:11px;color:var(--text-muted);">${rpcMs}ms</span>
         </div>
         <div class="verifier-kv"><span class="verifier-k">RPC Endpoint</span><span class="verifier-v mono">${escapeHtml(rpcUrl)}</span></div>
@@ -786,6 +793,14 @@ async function verifyLiveTransaction(rawHash) {
           <pre>${escapeHtml(JSON.stringify(summaryObj, null, 2))}</pre>
         </details>
       `;
+      upsertOnChainVerifiedTxReceipt({
+        txHash: cleanHash,
+        ledger: Number(rpcRes.ledger),
+        sourceLabel: `Soroban RPC getTransaction() (${rpcMs}ms)`,
+        createdAt: String(rpcRes.createdAt || '--'),
+        explorerUrl,
+        summaryObj,
+      });
       showToast(`Soroban RPC verified tx at Ledger #${rpcRes.ledger}`, 'ok');
       return;
     }
@@ -825,8 +840,16 @@ async function verifyLiveTransaction(rawHash) {
 
         dom.txVerifyResult.className = `verifier-result ${hData.successful ? 'ver-ok' : 'ver-err'}`;
         dom.txVerifyResult.innerHTML = `
+          ${
+            hData.successful
+              ? `<div class="receipt-provenance-bar is-onchain">
+                  <span class="receipt-provenance-badge">${PROVENANCE_ONCHAIN_LABEL}</span>
+                  <span class="receipt-provenance-note mono">Horizon Testnet Archive · Ledger #${Number(hData.ledger).toLocaleString('en-US')}</span>
+                </div>`
+              : ''
+          }
           <div class="muxed-result-row">
-            <span class="verdict-pill ${hData.successful ? 'settled' : 'quantum'}">
+            <span class="verdict-pill ${hData.successful ? 'onchain' : 'quantum'}">
               ${hData.successful ? 'CONFIRMED ON-CHAIN · TESTNET ARCHIVE' : 'FAILED ON-CHAIN'}
             </span>
             <span class="mono" style="font-size:11px;color:var(--text-muted);">RPC ${rpcMs}ms · Horizon ${horizonMs}ms</span>
@@ -856,6 +879,16 @@ async function verifyLiveTransaction(rawHash) {
             <pre>${escapeHtml(JSON.stringify(summaryObj, null, 2))}</pre>
           </details>
         `;
+        if (hData.successful) {
+          upsertOnChainVerifiedTxReceipt({
+            txHash: cleanHash,
+            ledger: Number(hData.ledger),
+            sourceLabel: `Horizon Testnet Archive (RPC ${rpcMs}ms + Horizon ${horizonMs}ms)`,
+            createdAt: String(hData.created_at || '--'),
+            explorerUrl,
+            summaryObj,
+          });
+        }
         showToast(`Verified on-chain at Testnet Ledger #${hData.ledger}`, 'ok');
         return;
       }
@@ -1166,6 +1199,155 @@ function renderProofPanel() {
     .join('');
 }
 
+function renderReceiptProvenanceBar(receipt) {
+  const isOnChain = receipt?.provenance === 'onchain';
+  if (isOnChain) {
+    const note = receipt.provenanceNote || 'Broadcast on Stellar Protocol 30 Testnet · Live RPC Verified';
+    return `
+      <div class="receipt-provenance-bar is-onchain">
+        <span class="receipt-provenance-badge">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 1.5L13.5 3.8V8.1C13.5 11.4 11.1 14 8 15C4.9 14 2.5 11.4 2.5 8.1V3.8L8 1.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M5.6 8.2L7.3 9.9L10.6 6.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>${PROVENANCE_ONCHAIN_LABEL}</span>
+        </span>
+        <span class="receipt-provenance-note mono">${escapeHtml(note)}</span>
+      </div>
+    `;
+  }
+
+  const note = receipt?.provenanceNote || 'Local Browser FIPS 204 Run · Not Broadcast to Testnet';
+  return `
+    <div class="receipt-provenance-bar is-simulation">
+      <span class="receipt-provenance-badge">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M6 1.5V3M10 1.5V3M6 13V14.5M10 13V14.5M1.5 6H3M1.5 10H3M13 6H14.5M13 10H14.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="8" cy="8" r="1.6" fill="currentColor"/>
+        </svg>
+        <span>${PROVENANCE_SIMULATION_LABEL}</span>
+      </span>
+      <span class="receipt-provenance-note mono">${escapeHtml(note)}</span>
+    </div>
+  `;
+}
+
+function upsertLiveOnChainReceipt(live) {
+  if (!live || !live.latestLedger) return;
+  const contractId = live.contractId || getActiveContractId();
+  const payTx = state.deployment?.transactions?.payX402AuthorizedMlDsa44 || null;
+  const txHash = payTx?.txHash || '8cf11aed05734bbe5e9f934f52bd90897ff3ac7ff82126f5d5815e33a14d15f7';
+  const explorerUrl = payTx?.explorerUrl || `${STELLAR_EXPERT_BASE}/tx/${txHash}`;
+  const agent101 = live.agents?.find((a) => a.agentId === 101) || null;
+
+  const card = {
+    id: 'onchain-live-x402-proof',
+    timestamp: live.syncedAt || new Date().toISOString(),
+    provenance: 'onchain',
+    provenanceNote: `Live Protocol ${live.protocolVersion} RPC · Ledger #${Number(live.latestLedger).toLocaleString('en-US')}`,
+    verdict: 'onchain',
+    verdictPill: 'LIVE TESTNET STATE · CAP-87 SETTLED',
+    title: 'Verified On-Chain CAP-87 ML-DSA-44 x402 Settlement & Vault State',
+    durationMs: live.latencyMs,
+    txHash,
+    explorerUrl,
+    stages: [
+      {
+        dot: 'dot-ok',
+        label: '1. Live RPC State',
+        detail: `Queried <code>${escapeHtml(live.rpcUrl)}</code> at Ledger <code class="mono">#${Number(live.latestLedger).toLocaleString('en-US')}</code> (Protocol <code class="mono">v${live.protocolVersion}</code>) — Vault SAC Balance <code class="mono">${formatXlmFromStroops(live.vaultBalanceStroops)} XLM</code> · On-Chain Settled <code class="mono">${formatXlmFromStroops(live.totalSettledStroops)} XLM</code> (<code class="mono">${live.txCount}</code> tx).`,
+      },
+      {
+        dot: 'dot-cyan',
+        label: '2. CAP-84 Agent #101',
+        detail: agent101
+          ? `Live <code>get_agent(101)</code>: Muxed <code class="mono">${escapeHtml(truncateMiddle(agent101.muxedAddress, 10, 6))}</code> · <code class="mono">${agent101.pqPubkeyLength}B</code> ML-DSA-44 PK SHA-256 <code class="mono">${escapeHtml(truncateMiddle(agent101.pqPubkeySha256, 12, 8))}</code> · Nonce <code class="mono">#${agent101.nonce.toString()}</code> · Active <code class="mono">${String(agent101.active)}</code>.`
+          : `Live contract <code>${escapeHtml(truncateMiddle(contractId, 8, 6))}</code> verified on Stellar Protocol 30 Testnet.`,
+      },
+      {
+        dot: 'dot-ok',
+        label: '3. Broadcast CAP-87 Tx',
+        detail: `Real Testnet <code>pay_x402</code> (<code class="mono">${escapeHtml(String(payTx?.amountXlm || '0.5'))} XLM</code>, context <code class="mono">${escapeHtml(String(payTx?.context || MLDSA_CONTEXT_STRING))}</code>) verified natively by Soroban host <code>env.crypto().ml_dsa_44_verify()</code>.`,
+      },
+    ],
+    rawTrace: {
+      provenance: PROVENANCE_ONCHAIN_LABEL,
+      testnetBroadcast: true,
+      rpcUrl: live.rpcUrl,
+      rpcLatencyMs: live.latencyMs,
+      protocolVersion: live.protocolVersion,
+      latestLedger: live.latestLedger,
+      contractId,
+      vaultBalanceXlm: formatXlmFromStroops(live.vaultBalanceStroops),
+      totalSettledXlm: formatXlmFromStroops(live.totalSettledStroops),
+      onChainTxCount: live.txCount,
+      verifiedPayX402TxHash: txHash,
+      explorerUrl,
+      agent101LiveState: agent101
+        ? {
+            muxedAddress: agent101.muxedAddress,
+            pqPubkeyLength: agent101.pqPubkeyLength,
+            pqPubkeySha256: agent101.pqPubkeySha256,
+            nonce: Number(agent101.nonce),
+            spentTodayXlm: formatXlmFromStroops(agent101.spentTodayStroops),
+            active: agent101.active,
+          }
+        : null,
+    },
+  };
+
+  const existingIdx = state.receipts.findIndex((r) => r.id === card.id);
+  if (existingIdx >= 0) {
+    state.receipts[existingIdx] = card;
+  } else {
+    state.receipts.push(card);
+  }
+  renderReceipts();
+}
+
+function upsertOnChainVerifiedTxReceipt({ txHash, ledger, sourceLabel, createdAt, explorerUrl, summaryObj }) {
+  const card = {
+    id: `onchain-tx-${txHash}`,
+    timestamp: new Date().toISOString(),
+    provenance: 'onchain',
+    provenanceNote: `Confirmed Ledger #${Number(ledger).toLocaleString('en-US')} · ${sourceLabel}`,
+    verdict: 'onchain',
+    verdictPill: 'ON-CHAIN TX CONFIRMED · TESTNET',
+    title: `Live Testnet Transaction Proof (${truncateMiddle(txHash, 10, 8)})`,
+    durationMs: summaryObj?.rpcLatencyMs ?? summaryObj?.sorobanRpc?.latencyMs ?? null,
+    txHash,
+    explorerUrl,
+    stages: [
+      {
+        dot: 'dot-ok',
+        label: '1. Live Verification',
+        detail: `Confirmed on real Stellar Testnet via <code>${escapeHtml(sourceLabel)}</code> at Ledger <code class="mono">#${Number(ledger).toLocaleString('en-US')}</code> (UTC <code class="mono">${escapeHtml(createdAt)}</code>).`,
+      },
+      {
+        dot: 'dot-cyan',
+        label: '2. Vault Contract',
+        detail: `Contract <code class="mono">${escapeHtml(getActiveContractId())}</code> — authentic broadcast transaction verifiable independently on Stellar Expert.`,
+      },
+    ],
+    rawTrace: {
+      provenance: PROVENANCE_ONCHAIN_LABEL,
+      testnetBroadcast: true,
+      txHash,
+      ledger,
+      explorerUrl,
+      verification: summaryObj,
+    },
+  };
+
+  const existingIdx = state.receipts.findIndex((r) => r.id === card.id);
+  if (existingIdx >= 0) {
+    state.receipts.splice(existingIdx, 1);
+  }
+  state.receipts.unshift(card);
+  renderReceipts();
+}
+
 function renderReceipts() {
   dom.receiptCountPill.textContent = `${state.receipts.length} ${state.receipts.length === 1 ? 'Event' : 'Events'}`;
 
@@ -1175,8 +1357,8 @@ function renderReceipts() {
         <div class="empty-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none"><path d="M12 3L20 6.5V12.5C20 17.2 16.6 21 12 22.5C7.4 21 4 17.2 4 12.5V6.5L12 3Z" stroke="currentColor" stroke-width="1.5"/><path d="M9 12L11 14L15.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
-        <div class="empty-title">Ready for In-Browser FIPS 204 ML-DSA-44 Execution</div>
-        <p class="empty-sub">Click any scenario button above to build the exact 160-byte Soroban payload, sign it with real NIST FIPS 204 ML-DSA-44 inside your browser, and inspect every cryptographic &amp; policy check.</p>
+        <div class="empty-title">Audit Stream Ready — Live On-Chain Proof &amp; Browser Simulation</div>
+        <p class="empty-sub">Click <strong>Sync Live Testnet</strong> to inspect live <strong>ON-CHAIN VERIFIED STATE</strong>, or click any scenario button above to run local FIPS 204 checks stamped <strong>IN-BROWSER CAP-87 CRYPTO SIMULATION</strong>.</p>
       </div>
     `;
     return;
@@ -1184,9 +1366,54 @@ function renderReceipts() {
 
   dom.receiptStream.innerHTML = state.receipts
     .map((r) => {
+      const provenanceBarHtml = renderReceiptProvenanceBar(r);
+
+      if (r.verdict === 'onchain') {
+        const stagesHtml = (r.stages || [])
+          .map(
+            (st) => `
+              <div class="trace-row">
+                <div class="trace-stage"><span class="dot ${escapeHtml(st.dot || 'dot-ok')}"></span>${escapeHtml(st.label)}</div>
+                <div class="trace-detail">${st.detail}</div>
+              </div>
+            `,
+          )
+          .join('');
+
+        return `
+          <article class="receipt-card verdict-onchain" data-provenance="onchain">
+            ${provenanceBarHtml}
+            <div class="receipt-head">
+              <div class="receipt-head-left">
+                <span class="verdict-pill onchain">${escapeHtml(r.verdictPill || 'LIVE TESTNET VERIFIED')}</span>
+                <span class="receipt-title">${escapeHtml(r.title)}</span>
+              </div>
+              <span class="receipt-time mono">${formatTime(r.timestamp)}${r.durationMs !== null && r.durationMs !== undefined ? ` · ${r.durationMs}ms` : ''}</span>
+            </div>
+            <div class="trace-list">${stagesHtml}</div>
+            ${
+              r.txHash
+                ? `<div class="onchain-proof-bar">
+                    <span class="onchain-proof-text mono">TESTNET TX: ${escapeHtml(truncateMiddle(r.txHash, 14, 10))}</span>
+                    <div class="onchain-proof-actions">
+                      <button type="button" class="btn-verify-mini" data-verify-tx="${escapeHtml(r.txHash)}">Verify RPC</button>
+                      <a class="explorer-pill-link" href="${escapeHtml(r.explorerUrl || `${STELLAR_EXPERT_BASE}/tx/${r.txHash}`)}" target="_blank" rel="noopener noreferrer">Stellar Expert -&gt;</a>
+                    </div>
+                  </div>`
+                : ''
+            }
+            <details class="raw-details">
+              <summary>Inspect Live On-Chain Verification Telemetry JSON</summary>
+              <pre>${escapeHtml(JSON.stringify(r.rawTrace, null, 2))}</pre>
+            </details>
+          </article>
+        `;
+      }
+
       if (r.verdict === 'info') {
         return `
-          <article class="receipt-card verdict-info">
+          <article class="receipt-card verdict-info" data-provenance="simulation">
+            ${provenanceBarHtml}
             <div class="receipt-head">
               <div class="receipt-head-left">
                 <span class="verdict-pill info">SANDBOX CIRCUIT BREAKER</span>
@@ -1201,7 +1428,8 @@ function renderReceipts() {
 
       if (r.verdict === 'benchmark') {
         return `
-          <article class="receipt-card verdict-benchmark">
+          <article class="receipt-card verdict-benchmark" data-provenance="simulation">
+            ${provenanceBarHtml}
             <div class="receipt-head">
               <div class="receipt-head-left">
                 <span class="verdict-pill benchmark">CAP-87 LIVE BROWSER BENCHMARK</span>
@@ -1229,7 +1457,7 @@ function renderReceipts() {
 
       const verdictPillText =
         r.verdict === 'settled'
-          ? 'SANDBOX SETTLED · x402 UNLOCKED'
+          ? 'SIMULATION SETTLED · x402 UNLOCKED'
           : r.verdict === 'quantum'
             ? 'BLOCKED · CAP-87 QUANTUM GUARD'
             : 'BLOCKED · POLICY GUARD';
@@ -1247,7 +1475,8 @@ function renderReceipts() {
         : `<div class="trace-detail"><strong style="color:#f87171">HTTP 402 Payment Denied</strong> — Vault funds untouched; nonce remains <code class="mono">#${r.expectedNonce}</code>; zero XLM leaked.</div>`;
 
       return `
-        <article class="receipt-card verdict-${r.verdict}">
+        <article class="receipt-card verdict-${r.verdict}" data-provenance="simulation">
+          ${provenanceBarHtml}
           <div class="receipt-head">
             <div class="receipt-head-left">
               <span class="verdict-pill ${r.verdict}">${verdictPillText}</span>
@@ -1278,8 +1507,8 @@ function renderReceipts() {
           ${
             r.sandboxReceiptDigest
               ? `<div class="sandbox-digest-bar">
-                  <span class="sandbox-digest-text mono">SANDBOX DIGEST: ${escapeHtml(r.sandboxReceiptDigest)}</span>
-                  <span class="provenance-pill provenance-sandbox">IN-BROWSER SANDBOX · NOT BROADCAST TO TESTNET</span>
+                  <span class="sandbox-digest-text mono">LOCAL DIGEST: ${escapeHtml(r.sandboxReceiptDigest)}</span>
+                  <span class="provenance-pill provenance-simulation">${PROVENANCE_SIMULATION_LABEL} · NOT BROADCAST</span>
                 </div>`
               : ''
           }
@@ -1508,6 +1737,8 @@ async function runSandboxScenario(scenario) {
     const receipt = {
       id: `${Date.now()}-${Math.random().toString(16).slice(2, 8)}`,
       timestamp: new Date().toISOString(),
+      provenance: 'simulation',
+      provenanceNote: 'Local FIPS 204 Run · Not Broadcast to Testnet',
       scenario,
       title: meta.label,
       verdict,
@@ -1531,6 +1762,7 @@ async function runSandboxScenario(scenario) {
       unlockedResponse,
       durationMs,
       rawTrace: {
+        provenance: PROVENANCE_SIMULATION_LABEL,
         executionEnvironment: 'IN_BROWSER_NIST_FIPS_204_SANDBOX',
         testnetBroadcast: false,
         algorithm: 'ML-DSA-44 (NIST FIPS 204)',
@@ -1603,6 +1835,8 @@ function toggleSandboxCircuitBreaker(agentId, nextActive) {
   state.receipts.unshift({
     id: `cb-${Date.now()}`,
     timestamp: new Date().toISOString(),
+    provenance: 'simulation',
+    provenanceNote: 'Local Sandbox Policy Toggle · Not Broadcast to Testnet',
     verdict: 'info',
     title: `Agent #${agent.agentId} (${agent.name}) ${agent.active ? 'Resumed' : 'Paused via Circuit Breaker'} (Sandbox)`,
     summary: agent.active
@@ -1760,6 +1994,8 @@ async function runCap87BrowserBenchmark() {
     state.receipts.unshift({
       id: `bench-${Date.now()}`,
       timestamp: new Date().toISOString(),
+      provenance: 'simulation',
+      provenanceNote: 'Local 10x Browser Telemetry · Not Broadcast to Testnet',
       verdict: 'benchmark',
       title: `10x CAP-87 ML-DSA-44 vs Ed25519 Live Browser Benchmark (Agent #${agentId} · 160B Payload)`,
       durationMs: Math.round(wallMs),
@@ -1770,6 +2006,8 @@ async function runCap87BrowserBenchmark() {
       pqVerifyAvg,
       pqVerifyOpsSec,
       rawTrace: {
+        provenance: PROVENANCE_SIMULATION_LABEL,
+        testnetBroadcast: false,
         benchmark: 'CAP-87 Live Browser Benchmark (10x ML-DSA-44 Sign + Verify vs Ed25519)',
         engine: '@noble/post-quantum@0.8.0 + @stellar/stellar-sdk@17.5.0 (100% local vendored)',
         iterations: BENCHMARK_ITERATIONS,
@@ -1843,6 +2081,7 @@ async function syncLiveTestnet({ resetSandbox = false, silent = false } = {}) {
     }
     renderLiveTelemetry();
     renderAgents();
+    upsertLiveOnChainReceipt(live);
     if (!silent) {
       showToast(
         `Synced live Stellar Testnet Protocol ${live.protocolVersion} (Ledger #${Number(live.latestLedger).toLocaleString('en-US')})`,
@@ -1991,7 +2230,16 @@ dom.sendToDecoderBtn.addEventListener('click', () => {
   showToast('Loaded W... address into decoder', 'ok');
 });
 
-// Live Proof Panel & RPC Verifier listeners
+// Live Proof Panel, Audit Stream & RPC Verifier listeners
+dom.receiptStream.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-verify-tx]');
+  if (!btn) return;
+  const hash = btn.dataset.verifyTx;
+  dom.txHashInput.value = hash;
+  verifyLiveTransaction(hash);
+  dom.txVerifier?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
+});
+
 dom.proofTxTableBody.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-verify-tx]');
   if (!btn) return;

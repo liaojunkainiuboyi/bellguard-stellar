@@ -106,6 +106,19 @@ Both `contracts/bellguard/src/lib.rs` (Soroban Rust) and `src/sdk/bellguard.mjs`
 | `[120..128]` | 8 B | `nonce` | `nonce.to_be_bytes()` (`u64` big-endian) | Strictly monotonic replay protection |
 | `[128..160]` | 32 B | `resource_hash` | `SHA-256(resource_url)` (`BytesN<32>`) | Binds payment directly to the requested x402 API resource |
 
+### Protocol 30 Benchmark: Ed25519 vs. NIST FIPS 204 ML-DSA-44 (`CAP-87`)
+
+| Dimension | Classical Ed25519 (Baseline) | NIST FIPS 204 ML-DSA-44 (`CAP-87` · Protocol 30) | Delta / Protocol 30 Engineering Note |
+|---|---|---|---|
+| **Public Key Size** | `32 B` (`1.0x`) | `1,312 B` (`41.0x`) | Stored per CAP-84 `u64 agent_id` inside one shared vault |
+| **Signature Size** | `64 B` (`1.0x`) | `2,420 B` (`37.8x`) | Passed per `pay_x402` call (`BytesN<2420>`) |
+| **Signed Payload** | Variable / raw tx | `160 B` domain-separated payload (`context: "bellguard-p30-v1"`) | Canonical binding of network, vault, merchant, agent, amount, nonce & resource hash |
+| **Quantum Security** | Classical 128-bit (**Shor-vulnerable**) | **NIST FIPS 204 Level 2** (Module-LWE / Module-SIS) | Quantum-resistant autonomous treasury authorization |
+| **Soroban Execution** | Classical host `ed25519_verify` | Native host `env.crypto().ml_dsa_44_verify()` | Offloads lattice math out of WASM guest instruction budget |
+| **Live Browser Telemetry** | Live `10x` Sign & Verify (`ms/op`) via `@stellar/stellar-sdk@17.5.0` | Live `10x` Keygen, Sign & Verify (`ms/op`, `verifies/s`) + 1-byte tamper reject via `@noble/post-quantum@0.8.0` | Measured client-side on the live playground over 10 distinct `160 B` payloads |
+
+> **Live Browser Benchmark Telemetry:** Open the [BellGuard Live Playground](https://liaojunkainiuboyi.github.io/bellguard-stellar/) and click **CAP-87 Live Browser Benchmark (10x ML-DSA-44 Sign + Verify)** to measure live `ms/op` sign/verify latency and throughput directly on your machine using 100% locally vendored bundles (zero external CDN assets). Benchmark runs are logged to the Audit Receipt Stream stamped **`IN-BROWSER CAP-87 CRYPTO SIMULATION`** so they are never confused with broadcast **`ON-CHAIN VERIFIED STATE`** Testnet transactions.
+
 ---
 
 ## Live Stellar Testnet Deployment (Protocol 30)

@@ -494,6 +494,32 @@ a:hover {
   border: 1px solid var(--cyan-border);
 }
 
+.provenance-onchain {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.52);
+}
+
+.provenance-simulation {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px dashed rgba(245, 158, 11, 0.56);
+}
+
+.provenance-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.provenance-legend-sep {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
 /* KPI Grid */
 .kpi-section-bar {
   display: flex;
@@ -1575,6 +1601,70 @@ a:hover {
 .receipt-card.verdict-quantum { border-left-color: var(--crimson); }
 .receipt-card.verdict-info { border-left-color: var(--cyan); }
 .receipt-card.verdict-benchmark { border-left-color: var(--purple); }
+.receipt-card.verdict-onchain {
+  border-left-color: var(--emerald);
+  border-color: rgba(16, 185, 129, 0.36);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.06), var(--bg-surface-2) 55%);
+}
+
+/* Unmistakable Top Provenance Banner on Every Audit Receipt Card */
+.receipt-provenance-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 7px;
+}
+
+.receipt-provenance-bar.is-onchain {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.06));
+  border: 1px solid rgba(16, 185, 129, 0.48);
+}
+
+.receipt-provenance-bar.is-simulation {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(245, 158, 11, 0.05));
+  border: 1px dashed rgba(245, 158, 11, 0.52);
+}
+
+.receipt-provenance-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.receipt-provenance-badge svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.receipt-provenance-bar.is-onchain .receipt-provenance-badge {
+  color: #6ee7b7;
+}
+
+.receipt-provenance-bar.is-simulation .receipt-provenance-badge {
+  color: #fcd34d;
+}
+
+.receipt-provenance-note {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+
+.receipt-provenance-bar.is-onchain .receipt-provenance-note {
+  color: #a7f3d0;
+}
+
+.receipt-provenance-bar.is-simulation .receipt-provenance-note {
+  color: #fde68a;
+}
 
 .receipt-head {
   display: flex;
@@ -1600,6 +1690,7 @@ a:hover {
 }
 
 .verdict-pill.settled { color: #34d399; background: var(--emerald-bg); border: 1px solid var(--emerald-border); }
+.verdict-pill.onchain { color: #34d399; background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.5); }
 .verdict-pill.policy { color: #fbbf24; background: var(--amber-bg); border: 1px solid var(--amber-border); }
 .verdict-pill.quantum { color: #f87171; background: var(--crimson-bg); border: 1px solid var(--crimson-border); }
 .verdict-pill.info { color: var(--cyan); background: var(--cyan-bg); border: 1px solid var(--cyan-border); }
@@ -1659,7 +1750,7 @@ a:hover {
   padding: 8px 10px;
   border-radius: 7px;
   background: rgba(245, 158, 11, 0.08);
-  border: 1px solid rgba(245, 158, 11, 0.28);
+  border: 1px dashed rgba(245, 158, 11, 0.36);
   font-size: 11.5px;
 }
 
@@ -1667,6 +1758,32 @@ a:hover {
   color: #fde68a;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.onchain-proof-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.38);
+  font-size: 11.5px;
+}
+
+.onchain-proof-text {
+  color: #a7f3d0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.onchain-proof-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 
 .unlocked-box {
