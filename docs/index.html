@@ -340,6 +340,68 @@
             </div>
           </div>
 
+          <!-- Compact CAP-87 Live Browser Benchmark (Ed25519 vs NIST FIPS 204 ML-DSA-44) -->
+          <div id="cap87BenchBox" class="bench-box" aria-label="CAP-87 Live Browser Benchmark">
+            <div class="bench-header">
+              <div class="bench-title-group">
+                <span class="kpi-tag tag-purple">CAP-87 BENCHMARK</span>
+                <span class="bench-title">Ed25519 vs. NIST FIPS 204 ML-DSA-44</span>
+                <span id="benchStatusPill" class="bench-status mono">160B Payload · @noble/post-quantum@0.8.0</span>
+              </div>
+              <button
+                id="runBenchmarkBtn"
+                class="btn-bench"
+                type="button"
+                title="Run 10x live NIST FIPS 204 ML-DSA-44 sign + verify vs 10x Ed25519 over 160-byte Soroban x402 payloads directly in your browser"
+              >
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+                  <path d="M9.5 1.5L3.5 9H8L6.5 14.5L12.5 7H8L9.5 1.5Z" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span id="runBenchmarkBtnText">CAP-87 Live Browser Benchmark (10x ML-DSA-44 Sign + Verify)</span>
+              </button>
+            </div>
+
+            <div class="bench-table-wrap">
+              <table class="bench-table" aria-live="polite">
+                <thead>
+                  <tr>
+                    <th>Signature Scheme</th>
+                    <th>PK / Sig Size</th>
+                    <th>Quantum Security</th>
+                    <th>Live Sign (ms/op)</th>
+                    <th>Live Verify (ms/op)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <span class="bench-scheme">Ed25519</span>
+                      <span class="bench-scheme-sub">Classical Baseline</span>
+                    </td>
+                    <td class="mono">32B / 64B <span class="bench-ratio">(1.0x)</span></td>
+                    <td><span class="bench-posture posture-warn">Shor-Vulnerable</span></td>
+                    <td id="benchEdSign" class="mono bench-metric">-- ms/op</td>
+                    <td id="benchEdVerify" class="mono bench-metric">-- ms/op</td>
+                  </tr>
+                  <tr class="bench-row-pq">
+                    <td>
+                      <span class="bench-scheme bench-scheme-pq">NIST FIPS 204 ML-DSA-44</span>
+                      <span class="bench-scheme-sub">Protocol 30 · CAP-87</span>
+                    </td>
+                    <td class="mono">1312B / 2420B <span class="bench-ratio">(41.0x / 37.8x)</span></td>
+                    <td><span class="bench-posture posture-pq">NIST L2 Lattice PQ</span></td>
+                    <td id="benchPqSign" class="mono bench-metric bench-metric-pq">Ready (10x) -&gt;</td>
+                    <td id="benchPqVerify" class="mono bench-metric bench-metric-pq">Ready (10x) -&gt;</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div id="benchSummaryBar" class="bench-summary mono">
+              <span><strong>CAP-87 Host Insight:</strong> ML-DSA-44 uses 1312B PKs &amp; 2420B signatures (37.8x Ed25519); Soroban Protocol 30 executes <code>env.crypto().ml_dsa_44_verify()</code> natively in the host instead of WASM guest instructions.</span>
+            </div>
+          </div>
+
           <div class="scenario-grid">
             <button class="scenario-btn scenario-valid" data-scenario="authorized_x402" type="button">
               <div class="scenario-btn-top">

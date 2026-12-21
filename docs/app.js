@@ -17,6 +17,9 @@ const MLDSA_CONTEXT = new TextEncoder().encode(MLDSA_CONTEXT_STRING);
 const MLDSA44_PUBLIC_KEY_BYTES = 1312;
 const MLDSA44_SK_BYTES = 2560;
 const MLDSA44_SIGNATURE_BYTES = 2420;
+const ED25519_PUBLIC_KEY_BYTES = 32;
+const ED25519_SIGNATURE_BYTES = 64;
+const BENCHMARK_ITERATIONS = 10;
 const X402_PAYLOAD_BYTES = 160;
 const STROOPS_PER_XLM = 10_000_000n;
 const SECONDS_PER_DAY = 86_400n;
@@ -72,6 +75,7 @@ const state = {
   selectedAgentId: 101,
   receipts: [],
   busyScenario: null,
+  busyBenchmark: false,
   pipelineTimer: null,
 };
 
@@ -115,6 +119,14 @@ const dom = {
   cryptoEngineBadge: document.getElementById('cryptoEngineBadge'),
   rotateKeysBtn: document.getElementById('rotateKeysBtn'),
   resetSandboxBtn: document.getElementById('resetSandboxBtn'),
+  runBenchmarkBtn: document.getElementById('runBenchmarkBtn'),
+  runBenchmarkBtnText: document.getElementById('runBenchmarkBtnText'),
+  benchStatusPill: document.getElementById('benchStatusPill'),
+  benchEdSign: document.getElementById('benchEdSign'),
+  benchEdVerify: document.getElementById('benchEdVerify'),
+  benchPqSign: document.getElementById('benchPqSign'),
+  benchPqVerify: document.getElementById('benchPqVerify'),
+  benchSummaryBar: document.getElementById('benchSummaryBar'),
   scenarioButtons: Array.from(document.querySelectorAll('.scenario-btn')),
   pipeSteps: Array.from(document.querySelectorAll('.pipe-step')),
 
@@ -262,20 +274,18 @@ function getActiveRogueMerchant() {
 }
 
 // ---------------------------------------------------------------------------
-// Dependency Bootstrap (Local Vendor Primary + ESM CDN Fallback)
+// Dependency Bootstrap (100% Local Vendored Bundles — Zero External CDN Fetches)
 // ---------------------------------------------------------------------------
 
 async function loadDependencies() {
-  let sdk = window.StellarSdk || null;
+  const sdk = window.StellarSdk || null;
   if (!sdk) {
-    sdk = await import('https://esm.sh/@stellar/stellar-sdk@17.5.0');
+    throw new Error('Vendored @stellar/stellar-sdk@17.5.0 (./vendor/stellar-sdk.min.js) failed to load');
   }
 
-  let mlDsaMod;
-  try {
-    mlDsaMod = await import('./vendor/noble/ml-dsa.js');
-  } catch {
-    mlDsaMod = await import('https://esm.sh/@noble/post-quantum@0.8.0/ml-dsa.js');
+  const mlDsaMod = await import('./vendor/noble/ml-dsa.js');
+  if (!mlDsaMod?.ml_dsa44) {
+    throw new Error('Vendored @noble/post-quantum@0.8.0 (./vendor/noble/ml-dsa.js) failed to load');
   }
 
   state.sdk = sdk;
@@ -1189,6 +1199,34 @@ function renderReceipts() {
         `;
       }
 
+      if (r.verdict === 'benchmark') {
+        return `
+          <article class="receipt-card verdict-benchmark">
+            <div class="receipt-head">
+              <div class="receipt-head-left">
+                <span class="verdict-pill benchmark">CAP-87 LIVE BROWSER BENCHMARK</span>
+                <span class="receipt-title">${escapeHtml(r.title)}</span>
+              </div>
+              <span class="receipt-time mono">${formatTime(r.timestamp)} · ${r.durationMs}ms</span>
+            </div>
+            <div class="trace-list">
+              <div class="trace-row">
+                <div class="trace-stage"><span class="dot dot-warn"></span>Ed25519 Baseline</div>
+                <div class="trace-detail"><code>32B PK · 64B Sig</code> (Shor-vulnerable) — 10x Sign <code class="mono">${escapeHtml(r.edSignAvg)} ms/op</code> · 10x Verify <code class="mono">${escapeHtml(r.edVerifyAvg)} ms/op</code></div>
+              </div>
+              <div class="trace-row">
+                <div class="trace-stage"><span class="dot dot-ok"></span>FIPS 204 ML-DSA-44</div>
+                <div class="trace-detail"><code>1312B PK · 2420B Sig</code> (NIST Level 2 PQ, context <code class="mono">${MLDSA_CONTEXT_STRING}</code>) — Keygen <code class="mono">${escapeHtml(r.pqKeygenMs)} ms</code> · 10x Sign <code class="mono">${escapeHtml(r.pqSignAvg)} ms/op</code> · 10x Verify <code class="mono">${escapeHtml(r.pqVerifyAvg)} ms/op</code> (<code class="mono">~${r.pqVerifyOpsSec} verifies/s</code>)</div>
+              </div>
+            </div>
+            <details class="raw-details">
+              <summary>Inspect 10x CAP-87 Benchmark Raw Timings &amp; Footprint Comparison JSON</summary>
+              <pre>${escapeHtml(JSON.stringify(r.rawTrace, null, 2))}</pre>
+            </details>
+          </article>
+        `;
+      }
+
       const verdictPillText =
         r.verdict === 'settled'
           ? 'SANDBOX SETTLED · x402 UNLOCKED'
@@ -1580,6 +1618,212 @@ function toggleSandboxCircuitBreaker(agentId, nextActive) {
   );
 }
 
+async function runCap87BrowserBenchmark() {
+  if (state.busyBenchmark || !state.mlDsa44 || !state.sdk) return;
+  state.busyBenchmark = true;
+  dom.runBenchmarkBtn.disabled = true;
+  dom.runBenchmarkBtnText.textContent = 'Running 10x ML-DSA-44 Sign + Verify...';
+  dom.benchStatusPill.classList.remove('is-done');
+  dom.benchStatusPill.textContent = 'Measuring 10x live rounds...';
+
+  // Yield a frame so UI state updates cleanly before synchronous lattice operations
+  await new Promise((resolve) => {
+    requestAnimationFrame(() => setTimeout(resolve, 0));
+  });
+
+  const wallStart = performance.now();
+  try {
+    const contractId = getActiveContractId();
+    const merchantAddress = getActiveMerchant();
+    const agentId = Number(dom.targetAgentSelect.value || state.selectedAgentId || 101);
+
+    // 1. Pre-build 10 distinct 160-byte domain-separated Soroban x402 payloads (nonces 0..9)
+    const payloads = [];
+    for (let i = 0; i < BENCHMARK_ITERATIONS; i += 1) {
+      const resourceHash = await sha256Bytes(
+        `https://bellguard.stellar.local/api/x402/bench?agent=${agentId}&iter=${i}`,
+      );
+      const built = await buildX402SigningPayload({
+        networkPassphrase: NETWORK_PASSPHRASE,
+        contractId,
+        merchantAddress,
+        agentId,
+        amountStroops: X402_INTEL_PRICE_STROOPS,
+        nonce: BigInt(i),
+        resourceHash,
+      });
+      if (built.payload.length !== X402_PAYLOAD_BYTES) {
+        throw new Error(`Expected ${X402_PAYLOAD_BYTES}B payload, got ${built.payload.length}B`);
+      }
+      payloads.push(built.payload);
+    }
+
+    // 2. Measure Classical Ed25519 (32B PK / 64B Sig) 10x Sign + 10x Verify over exact 160B payloads
+    const edKp = state.sdk.Keypair.random();
+    if (edKp.rawPublicKey().length !== ED25519_PUBLIC_KEY_BYTES) {
+      throw new Error(`Unexpected Ed25519 PK length: ${edKp.rawPublicKey().length}`);
+    }
+
+    const edSigs = new Array(BENCHMARK_ITERATIONS);
+    const tEdSign0 = performance.now();
+    for (let i = 0; i < BENCHMARK_ITERATIONS; i += 1) {
+      const sig = toUint8Array(edKp.sign(payloads[i]));
+      if (sig.length !== ED25519_SIGNATURE_BYTES) {
+        throw new Error(`Unexpected Ed25519 signature length: ${sig.length}`);
+      }
+      edSigs[i] = sig;
+    }
+    const edSignTotalMs = performance.now() - tEdSign0;
+
+    const tEdVerify0 = performance.now();
+    for (let i = 0; i < BENCHMARK_ITERATIONS; i += 1) {
+      const ok = edKp.verify(payloads[i], edSigs[i]);
+      if (!ok) throw new Error(`Ed25519 verification failed at round ${i}`);
+    }
+    const edVerifyTotalMs = performance.now() - tEdVerify0;
+
+    // 3. Measure NIST FIPS 204 ML-DSA-44 (1312B PK / 2560B SK / 2420B Sig) Keygen + 10x Sign + 10x Verify
+    const pqSeed = crypto.getRandomValues(new Uint8Array(32));
+    const tPqKg0 = performance.now();
+    const pqKp = state.mlDsa44.keygen(pqSeed);
+    const pqKeygenMs = performance.now() - tPqKg0;
+
+    if (
+      pqKp.publicKey.length !== MLDSA44_PUBLIC_KEY_BYTES ||
+      pqKp.secretKey.length !== MLDSA44_SK_BYTES
+    ) {
+      throw new Error(
+        `Unexpected ML-DSA-44 key lengths: ${pqKp.publicKey.length}/${pqKp.secretKey.length}`,
+      );
+    }
+
+    const pqSigs = new Array(BENCHMARK_ITERATIONS);
+    const pqSignRoundsMs = [];
+    let pqSignTotalMs = 0;
+    for (let i = 0; i < BENCHMARK_ITERATIONS; i += 1) {
+      const t0 = performance.now();
+      const sig = state.mlDsa44.sign(payloads[i], pqKp.secretKey, { context: MLDSA_CONTEXT });
+      const dt = performance.now() - t0;
+      if (sig.length !== MLDSA44_SIGNATURE_BYTES) {
+        throw new Error(`Unexpected ML-DSA-44 signature length: ${sig.length}`);
+      }
+      pqSigs[i] = sig;
+      pqSignTotalMs += dt;
+      pqSignRoundsMs.push(Math.round(dt * 100) / 100);
+    }
+
+    const pqVerifyRoundsMs = [];
+    let pqVerifyTotalMs = 0;
+    for (let i = 0; i < BENCHMARK_ITERATIONS; i += 1) {
+      const t0 = performance.now();
+      const ok = state.mlDsa44.verify(pqSigs[i], payloads[i], pqKp.publicKey, {
+        context: MLDSA_CONTEXT,
+      });
+      const dt = performance.now() - t0;
+      if (!ok) throw new Error(`ML-DSA-44 verification failed at round ${i}`);
+      pqVerifyTotalMs += dt;
+      pqVerifyRoundsMs.push(Math.round(dt * 100) / 100);
+    }
+
+    // 4. Negative tamper sanity check (1 flipped byte must return false)
+    const tamperedSig = new Uint8Array(pqSigs[0]);
+    tamperedSig[0] ^= 0xff;
+    const tamperRejected = !state.mlDsa44.verify(tamperedSig, payloads[0], pqKp.publicKey, {
+      context: MLDSA_CONTEXT,
+    });
+    if (!tamperRejected) {
+      throw new Error('ML-DSA-44 negative tamper check unexpectedly passed');
+    }
+
+    const edSignAvg = (edSignTotalMs / BENCHMARK_ITERATIONS).toFixed(2);
+    const edVerifyAvg = (edVerifyTotalMs / BENCHMARK_ITERATIONS).toFixed(2);
+    const pqSignAvgNum = pqSignTotalMs / BENCHMARK_ITERATIONS;
+    const pqVerifyAvgNum = pqVerifyTotalMs / BENCHMARK_ITERATIONS;
+    const pqSignAvg = pqSignAvgNum.toFixed(2);
+    const pqVerifyAvg = pqVerifyAvgNum.toFixed(2);
+    const pqKeygenFmt = pqKeygenMs.toFixed(1);
+    const pqVerifyOpsSec = Math.round(1000 / Math.max(pqVerifyAvgNum, 0.01)).toLocaleString('en-US');
+    const wallMs = Math.round((performance.now() - wallStart) * 10) / 10;
+    const pkFingerprint = (await sha256Hex(pqKp.publicKey)).slice(0, 16);
+
+    dom.benchEdSign.textContent = `${edSignAvg} ms/op`;
+    dom.benchEdVerify.textContent = `${edVerifyAvg} ms/op`;
+    dom.benchPqSign.textContent = `${pqSignAvg} ms/op`;
+    dom.benchPqVerify.textContent = `${pqVerifyAvg} ms/op`;
+    dom.benchStatusPill.textContent = `10/10 PASS · ${wallMs}ms total`;
+    dom.benchStatusPill.classList.add('is-done');
+    dom.benchSummaryBar.innerHTML =
+      `<span><strong>Live Result (${BENCHMARK_ITERATIONS}x 160B Payloads):</strong> ` +
+      `ML-DSA-44 Keygen <code>${pqKeygenFmt} ms</code> · Sign <code>${pqSignAvg} ms/op</code> · Verify <code>${pqVerifyAvg} ms/op</code> (<code>~${pqVerifyOpsSec} ops/s</code>, +1/1 tamper reject) vs Ed25519 <code>${edSignAvg}/${edVerifyAvg} ms/op</code> — ` +
+      `proving why CAP-87 native host <code>env.crypto().ml_dsa_44_verify()</code> is essential on Protocol 30.</span>`;
+
+    state.receipts.unshift({
+      id: `bench-${Date.now()}`,
+      timestamp: new Date().toISOString(),
+      verdict: 'benchmark',
+      title: `10x CAP-87 ML-DSA-44 vs Ed25519 Live Browser Benchmark (Agent #${agentId} · 160B Payload)`,
+      durationMs: Math.round(wallMs),
+      edSignAvg,
+      edVerifyAvg,
+      pqKeygenMs: pqKeygenFmt,
+      pqSignAvg,
+      pqVerifyAvg,
+      pqVerifyOpsSec,
+      rawTrace: {
+        benchmark: 'CAP-87 Live Browser Benchmark (10x ML-DSA-44 Sign + Verify vs Ed25519)',
+        engine: '@noble/post-quantum@0.8.0 + @stellar/stellar-sdk@17.5.0 (100% local vendored)',
+        iterations: BENCHMARK_ITERATIONS,
+        payloadBytes: X402_PAYLOAD_BYTES,
+        domainContext: MLDSA_CONTEXT_STRING,
+        ephemeralMlDsa44PkSha256Prefix: pkFingerprint,
+        comparison: {
+          ed25519: {
+            publicKeyBytes: ED25519_PUBLIC_KEY_BYTES,
+            signatureBytes: ED25519_SIGNATURE_BYTES,
+            quantumSecurity: 'Classical 128-bit (Shor-vulnerable)',
+            signAvgMsPerOp: Number(edSignAvg),
+            verifyAvgMsPerOp: Number(edVerifyAvg),
+            signTotal10xMs: Math.round(edSignTotalMs * 100) / 100,
+            verifyTotal10xMs: Math.round(edVerifyTotalMs * 100) / 100,
+          },
+          mlDsa44Fips204: {
+            publicKeyBytes: MLDSA44_PUBLIC_KEY_BYTES,
+            skBytes: MLDSA44_SK_BYTES,
+            signatureBytes: MLDSA44_SIGNATURE_BYTES,
+            sizeRatioVsEd25519: {
+              publicKey: '41.0x (1312B / 32B)',
+              signature: '37.81x (2420B / 64B)',
+            },
+            quantumSecurity: 'NIST FIPS 204 Level 2 (Module-LWE / Module-SIS)',
+            sorobanHostFunction: 'env.crypto().ml_dsa_44_verify() (CAP-87)',
+            keygenMs: Number(pqKeygenFmt),
+            signAvgMsPerOp: Number(pqSignAvg),
+            verifyAvgMsPerOp: Number(pqVerifyAvg),
+            signRoundsMs: pqSignRoundsMs,
+            verifyRoundsMs: pqVerifyRoundsMs,
+            negativeTamperRejected: tamperRejected,
+          },
+        },
+      },
+    });
+    renderReceipts();
+
+    showToast(
+      `CAP-87 10x Benchmark: ML-DSA-44 sign ${pqSignAvg} ms/op · verify ${pqVerifyAvg} ms/op (10/10 PASS)`,
+      'ok',
+    );
+  } catch (err) {
+    dom.benchStatusPill.classList.remove('is-done');
+    dom.benchStatusPill.textContent = 'Benchmark Error';
+    showToast(`Benchmark failed: ${err.message}`, 'err');
+  } finally {
+    state.busyBenchmark = false;
+    dom.runBenchmarkBtn.disabled = false;
+    dom.runBenchmarkBtnText.textContent =
+      'CAP-87 Live Browser Benchmark (10x ML-DSA-44 Sign + Verify)';
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Sync Orchestration & Boot
 // ---------------------------------------------------------------------------
@@ -1713,6 +1957,10 @@ dom.resetSandboxBtn.addEventListener('click', () => {
   renderAgents();
   resetPipeline();
   showToast('Sandbox balances, nonces, and circuit breakers reset to live Testnet state', 'ok');
+});
+
+dom.runBenchmarkBtn.addEventListener('click', () => {
+  runCap87BrowserBenchmark();
 });
 
 dom.clearStreamBtn.addEventListener('click', () => {
