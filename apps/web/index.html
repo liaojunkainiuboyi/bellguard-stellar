@@ -4,156 +4,203 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BellGuard — Post-Quantum AI Agent Policy Vault · Stellar Protocol 30</title>
-  <meta name="description" content="BellGuard: CAP-87 ML-DSA-44 Post-Quantum + CAP-84 Muxed AI Agent Policy Vault & x402 Facilitator on Stellar Protocol 30." />
+  <meta
+    name="description"
+    content="BellGuard institutional custody console: CAP-87 ML-DSA-44 Post-Quantum + CAP-84 Muxed AI Agent Policy Vault & x402 Facilitator on Stellar Protocol 30."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='3' fill='%230C0E12'/%3E%3Cpath d='M12 3.5L19 6.5V12.2C19 16.4 16 19.8 12 21C8 19.8 5 16.4 5 12.2V6.5L12 3.5Z' stroke='%23EDF0F5' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%232F6FED'/%3E%3C/svg%3E"
+  />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
-
-  <div class="app-shell">
-    <!-- Top Header / Live Telemetry Bar -->
-    <header class="topbar">
-      <div class="brand-group">
-        <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M14 2.5L23.5 6.5V13.8C23.5 19.6 19.45 24.45 14 26C8.55 24.45 4.5 19.6 4.5 13.8V6.5L14 2.5Z" stroke="url(#bgGrad)" stroke-width="2" fill="rgba(16,185,129,0.09)"/>
-            <path d="M14 8.5V14M14 14L17.8 16.5M14 14L10.2 16.5" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="14" cy="14" r="2.2" fill="#10B981"/>
-            <defs>
-              <linearGradient id="bgGrad" x1="4.5" y1="2.5" x2="23.5" y2="26" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#10B981"/>
-                <stop offset="1" stop-color="#38BDF8"/>
-              </linearGradient>
-            </defs>
+  <!-- Institutional Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="brand-anchor" href="#section-telemetry" aria-label="BellGuard Home">
+          <svg class="brand-emblem" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M10 2L17 4.9V10.1C17 14.1 14.1 17.3 10 18.5C5.9 17.3 3 14.1 3 10.1V4.9L10 2Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="miter"/>
+            <path d="M10 6.5V10.5M7.4 12.8H12.6" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/>
+            <rect x="9" y="9.5" width="2" height="2" fill="#2F6FED"/>
           </svg>
-        </div>
-        <div class="brand-copy">
-          <div class="brand-title-row">
-            <h1>BellGuard</h1>
-            <span class="protocol-pill">Protocol 30 · Bell</span>
-          </div>
-          <p class="brand-subtitle">CAP-87 Post-Quantum ML-DSA-44 + CAP-84 Muxed AI Agent Policy Vault &amp; x402 Facilitator</p>
-        </div>
+          <span class="brand-wordmark">BellGuard</span>
+        </a>
+
+        <span class="topbar-divider" aria-hidden="true"></span>
+
+        <nav class="topbar-nav" aria-label="Primary sections">
+          <a href="#section-telemetry">Telemetry</a>
+          <a href="#section-agents">Sub-Agents</a>
+          <a href="#section-sandbox">x402 Simulator</a>
+          <a href="#section-stream">Audit Stream</a>
+          <a href="https://stellar.expert/explorer/testnet" target="_blank" rel="noopener noreferrer">Stellar Expert</a>
+        </nav>
       </div>
 
-      <div class="topbar-meta">
+      <div class="topbar-right">
         <div id="modeBadge" class="mode-badge mode-loading" title="Execution backend status">
-          <span class="pulse-dot"></span>
-          <span id="modeBadgeText">CONNECTING...</span>
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="modeBadgeText" class="mono">CONNECTING...</span>
         </div>
 
+        <span class="topbar-divider" aria-hidden="true"></span>
+
         <div class="contract-chip" title="Soroban Vault Contract ID">
-          <span class="chip-label">VAULT</span>
+          <span class="chip-label mono">VAULT</span>
           <code id="contractIdDisplay" class="mono">Loading...</code>
           <button id="copyContractBtn" class="icon-btn" type="button" title="Copy Contract ID" aria-label="Copy Contract ID">
-            <svg viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M3 10.5V3.5C3 2.95 3.45 2.5 4 2.5H11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.25"/><path d="M3 10.5V3.5C3 3.22 3.22 3 3.5 3H10.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/></svg>
           </button>
-          <a id="contractExplorerLink" class="icon-btn explorer-link disabled" href="#" target="_blank" rel="noopener noreferrer" title="View Contract on Stellar Expert Testnet" aria-label="Open in Stellar Expert">
-            <svg viewBox="0 0 16 16" fill="none"><path d="M6.5 3.5H3.5C2.95 3.5 2.5 3.95 2.5 4.5V12.5C2.5 13.05 2.95 13.5 3.5 13.5H11.5C12.05 13.5 12.5 13.05 12.5 12.5V9.5M9.5 2.5H13.5M13.5 2.5V6.5M13.5 2.5L7.5 8.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <a
+            id="contractExplorerLink"
+            class="icon-btn explorer-link disabled"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="View Contract on Stellar Expert Testnet"
+            aria-label="Open in Stellar Expert"
+          >
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.5 3.5H3.5V12.5H12.5V9.5M9.5 2.5H13.5V6.5M13.5 2.5L7.5 8.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" stroke-linejoin="miter"/></svg>
           </a>
         </div>
 
-        <button id="refreshBtn" class="btn-ghost" type="button" title="Refresh vault state from backend">
-          <svg viewBox="0 0 16 16" fill="none"><path d="M13.5 8A5.5 5.5 0 1 1 11.88 4.11M13.5 2.5V5.5H10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <button id="refreshBtn" class="btn-primary" type="button" title="Refresh vault state from backend">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.88 4.11M13.5 2.5V5.5H10.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter"/></svg>
           <span>Sync</span>
         </button>
       </div>
-    </header>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Institutional Masthead -->
+    <section class="page-masthead" aria-label="Vault Overview">
+      <div class="masthead-left">
+        <h1 class="masthead-title">Post-Quantum AI Agent Policy Vault</h1>
+        <p class="masthead-subtitle">
+          Stellar Protocol 30 (Bell) · CAP-87 NIST FIPS 204 <code>ML-DSA-44</code> · CAP-84 <code>W...</code> Muxed Custody &amp; HTTP 402 Facilitator
+        </p>
+      </div>
+    </section>
 
     <!-- Optional mode banner shown in LOCAL SIM mode -->
     <div id="simBanner" class="sim-banner hidden" role="status">
-      <div class="sim-banner-icon" aria-hidden="true">!</div>
+      <span class="status-dot status-dot-warn" aria-hidden="true"></span>
       <div class="sim-banner-text">
-        <strong>Local Deterministic Simulator Mode</strong> — Real NIST FIPS 204 <code>ML-DSA-44</code> signing/verification (<code>@noble/post-quantum</code>) and CAP-84 <code>W...</code> encoding are running locally with identical Soroban contract rules. Configure <code>BELLGUARD_CONTRACT_ID</code> and Testnet keys in <code>.env</code> for live Stellar Testnet Protocol 30 settlement.
+        <strong>Local Deterministic Simulator Mode</strong> — Real NIST FIPS 204 <code>ML-DSA-44</code> signing/verification (<code>@noble/post-quantum</code>) and CAP-84 <code>W...</code> encoding run locally with identical Soroban contract rules. Configure <code>BELLGUARD_CONTRACT_ID</code> in <code>.env</code> for live Stellar Testnet settlement.
       </div>
     </div>
 
     <!-- KPI Telemetry Strip -->
-    <section class="kpi-grid" aria-label="Vault Telemetry">
-      <article class="kpi-card">
-        <div class="kpi-header">
-          <span class="kpi-label">Vault Balance</span>
-          <span class="kpi-tag tag-cyan">XLM SAC</span>
-        </div>
-        <div id="vaultBalanceValue" class="kpi-value mono">--</div>
-        <div id="vaultBalanceSub" class="kpi-sub mono">0 stroops · Shared Vault Pool</div>
-      </article>
+    <section id="section-telemetry" class="kpi-section" aria-label="Vault Telemetry">
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Vault Balance</span>
+            <span class="kpi-spec mono">XLM SAC</span>
+          </div>
+          <div id="vaultBalanceValue" class="kpi-value mono">--</div>
+          <div id="vaultBalanceSub" class="kpi-sub mono">0 stroops · Shared Vault Pool</div>
+        </article>
 
-      <article class="kpi-card">
-        <div class="kpi-header">
-          <span class="kpi-label">Total Settled</span>
-          <span class="kpi-tag tag-emerald">x402</span>
-        </div>
-        <div id="totalSettledValue" class="kpi-value mono">--</div>
-        <div id="totalSettledSub" class="kpi-sub">Cumulative authorized AI agent spend</div>
-      </article>
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Total Settled</span>
+            <span class="kpi-spec mono">x402</span>
+          </div>
+          <div id="totalSettledValue" class="kpi-value mono">--</div>
+          <div id="totalSettledSub" class="kpi-sub mono">Cumulative authorized AI agent spend</div>
+        </article>
 
-      <article class="kpi-card">
-        <div class="kpi-header">
-          <span class="kpi-label">Verified Settlements</span>
-          <span class="kpi-tag tag-slate">TX COUNT</span>
-        </div>
-        <div id="txCountValue" class="kpi-value mono">--</div>
-        <div id="txCountSub" class="kpi-sub">100% CAP-87 ML-DSA-44 verified</div>
-      </article>
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Verified Settlements</span>
+            <span class="kpi-spec mono">TX COUNT</span>
+          </div>
+          <div id="txCountValue" class="kpi-value mono">--</div>
+          <div id="txCountSub" class="kpi-sub mono">100% CAP-87 ML-DSA-44 verified</div>
+        </article>
 
-      <article class="kpi-card">
-        <div class="kpi-header">
-          <span class="kpi-label">Quantum Signature Spec</span>
-          <span class="kpi-tag tag-purple">CAP-87</span>
-        </div>
-        <div class="kpi-value kpi-value-sm mono">ML-DSA-44</div>
-        <div id="cryptoSpecSub" class="kpi-sub mono">1312B PK · 2420B Sig · 160B Payload</div>
-      </article>
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Quantum Signature Spec</span>
+            <span class="kpi-spec mono">CAP-87</span>
+          </div>
+          <div class="kpi-value kpi-value-sm mono">ML-DSA-44</div>
+          <div id="cryptoSpecSub" class="kpi-sub mono">1312B PK · 2420B Sig · 160B Payload</div>
+        </article>
+      </div>
     </section>
 
     <!-- Main Two-Column Console -->
     <main class="main-grid">
       <!-- Left Column: CAP-84 Muxed AI Sub-Agents -->
-      <section class="panel agents-panel" aria-label="CAP-84 Muxed AI Agents">
-        <div class="panel-header">
-          <div>
-            <h2>CAP-84 Muxed AI Sub-Agents</h2>
-            <p class="panel-desc">Virtual <code>W...</code> contract sub-accounts sharing one Soroban vault with isolated ML-DSA-44 keys &amp; spend caps.</p>
-          </div>
-          <span id="agentCountPill" class="count-pill mono">0 Agents</span>
-        </div>
-
-        <div id="agentsContainer" class="agents-list">
-          <div class="skeleton-card">Loading muxed agent policies...</div>
-        </div>
-
-        <!-- Protocol Details Card -->
-        <div class="protocol-box">
-          <div class="protocol-box-title">On-Chain Enforcement Invariants</div>
-          <ul class="invariants-list">
-            <li><span class="inv-dot inv-emerald"></span><strong>CAP-87 Native Verify:</strong> <code>env.crypto().ml_dsa_44_verify()</code> validates 2420B FIPS 204 signature over 160B domain-separated payload (context <code>bellguard-p30-v1</code>).</li>
-            <li><span class="inv-dot inv-cyan"></span><strong>CAP-84 Multiplexing:</strong> Single vault contract routes <code>W...</code> sub-addresses by <code>u64 agent_id</code> — zero per-agent contract deployment cost.</li>
-            <li><span class="inv-dot inv-amber"></span><strong>Policy Guardrails:</strong> Strict merchant whitelist, per-tx cap, 86,400s rolling daily cap, monotonic replay nonce, and instant per-agent circuit breaker.</li>
-          </ul>
-          <div class="env-meta-row">
-            <div>
-              <span class="meta-k">Network</span>
-              <span id="networkMeta" class="meta-v mono">Stellar Testnet (Protocol 30)</span>
+      <div class="left-column">
+        <section id="section-agents" class="panel agents-panel" aria-label="CAP-84 Muxed AI Agents">
+          <div class="panel-header">
+            <div class="panel-header-copy">
+              <div class="panel-title-row">
+                <h2>CAP-84 Muxed AI Sub-Agents</h2>
+              </div>
+              <p class="panel-desc">
+                Virtual <code>W...</code> sub-accounts sharing one Soroban vault with isolated ML-DSA-44 keys &amp; spend caps.
+              </p>
             </div>
-            <div>
-              <span class="meta-k">Whitelisted Merchant</span>
-              <span id="merchantMeta" class="meta-v mono">--</span>
+            <span id="agentCountPill" class="count-pill mono">0 Agents</span>
+          </div>
+
+          <div class="panel-body">
+            <div id="agentsContainer" class="agents-list">
+              <div class="skeleton-card mono">Loading muxed agent policies...</div>
+            </div>
+
+            <!-- Protocol Details -->
+            <div class="protocol-box">
+              <div class="protocol-box-title">On-Chain Enforcement Invariants</div>
+              <ul class="invariants-list">
+                <li>
+                  <span class="inv-dot inv-emerald" aria-hidden="true"></span>
+                  <span><strong>CAP-87 Host Verify:</strong> <code>env.crypto().ml_dsa_44_verify()</code> validates 2,420B FIPS 204 signatures over a 160B domain-separated payload (<code>bellguard-p30-v1</code>).</span>
+                </li>
+                <li>
+                  <span class="inv-dot inv-cyan" aria-hidden="true"></span>
+                  <span><strong>CAP-84 Multiplexing:</strong> Single vault contract routes <code>W...</code> sub-addresses by <code>u64 agent_id</code> with zero per-agent deployment cost.</span>
+                </li>
+                <li>
+                  <span class="inv-dot inv-amber" aria-hidden="true"></span>
+                  <span><strong>Policy Guardrails:</strong> Strict merchant allowlist, per-tx cap, 86,400s rolling daily cap, monotonic replay nonce, and instant circuit breaker.</span>
+                </li>
+              </ul>
+              <div class="env-meta-row">
+                <div>
+                  <span class="meta-k">Network</span>
+                  <span id="networkMeta" class="meta-v mono">Stellar Testnet (Protocol 30)</span>
+                </div>
+                <div>
+                  <span class="meta-k">Whitelisted Merchant</span>
+                  <span id="merchantMeta" class="meta-v mono">--</span>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <!-- Right Column: Scenario Runner & Live Audit Receipt Stream -->
       <section class="right-column">
         <!-- Interactive Scenario Runner -->
-        <div class="panel scenarios-panel" aria-label="Interactive Security & Payment Scenarios">
+        <div id="section-sandbox" class="panel scenarios-panel" aria-label="Interactive Security & Payment Scenarios">
           <div class="panel-header">
-            <div>
-              <h2>Live x402 &amp; Quantum Guard Simulator</h2>
-              <p class="panel-desc">Execute real HTTP 402 challenges signed with ML-DSA-44 and verify on-chain settlement or deterministic rejection.</p>
+            <div class="panel-header-copy">
+              <div class="panel-title-row">
+                <h2>Live x402 &amp; Quantum Guard Simulator</h2>
+              </div>
+              <p class="panel-desc">
+                Execute HTTP 402 challenges signed with ML-DSA-44 and verify on-chain settlement or deterministic rejection.
+              </p>
             </div>
             <div class="target-selector">
               <label for="targetAgentSelect">Target Agent</label>
@@ -164,74 +211,88 @@
             </div>
           </div>
 
-          <div class="scenario-grid">
-            <button class="scenario-btn scenario-valid" data-scenario="authorized_x402" type="button">
-              <div class="scenario-btn-top">
-                <span class="scenario-badge badge-emerald">VALID FLOW</span>
-                <span class="scenario-arrow" aria-hidden="true">-&gt;</span>
-              </div>
-              <div class="scenario-title">Run Valid Post-Quantum x402 Payment (CAP-87 + CAP-84)</div>
-              <div class="scenario-desc">HTTP 402 challenge -&gt; 160B ML-DSA-44 sign -&gt; Soroban <code>pay_x402</code> settlement -&gt; unlock paid intelligence API.</div>
-            </button>
+          <div class="panel-body">
+            <div class="scenario-grid">
+              <button class="scenario-btn scenario-valid" data-scenario="authorized_x402" type="button">
+                <div class="scenario-btn-top">
+                  <span class="scenario-badge badge-emerald mono">01 · VALID FLOW</span>
+                  <span class="scenario-arrow mono" aria-hidden="true">RUN -&gt;</span>
+                </div>
+                <div class="scenario-title">Run Valid Post-Quantum x402 Payment (CAP-87 + CAP-84)</div>
+                <div class="scenario-desc">
+                  HTTP 402 challenge -&gt; 160B ML-DSA-44 sign -&gt; Soroban <code>pay_x402</code> settlement -&gt; unlock paid intelligence API.
+                </div>
+              </button>
 
-            <button class="scenario-btn scenario-policy" data-scenario="over_per_tx_limit" type="button">
-              <div class="scenario-btn-top">
-                <span class="scenario-badge badge-amber">POLICY GUARD</span>
-                <span class="scenario-arrow" aria-hidden="true">!</span>
-              </div>
-              <div class="scenario-title">Test Policy Guard: Exceed Per-Tx Limit</div>
-              <div class="scenario-desc">Agent attempts oversized x402 spend above <code>per_tx_limit</code> -&gt; blocked before transfer (<code>ExceedsPerTxLimit</code>).</div>
-            </button>
+              <button class="scenario-btn scenario-policy" data-scenario="over_per_tx_limit" type="button">
+                <div class="scenario-btn-top">
+                  <span class="scenario-badge badge-amber mono">02 · POLICY GUARD</span>
+                  <span class="scenario-arrow mono" aria-hidden="true">TEST -&gt;</span>
+                </div>
+                <div class="scenario-title">Policy Guard: Exceed Per-Tx Limit</div>
+                <div class="scenario-desc">
+                  Attempts spend above <code>per_tx_limit</code> -&gt; blocked pre-transfer (<code>ExceedsPerTxLimit</code>).
+                </div>
+              </button>
 
-            <button class="scenario-btn scenario-policy" data-scenario="rogue_merchant" type="button">
-              <div class="scenario-btn-top">
-                <span class="scenario-badge badge-amber">WHITELIST GUARD</span>
-                <span class="scenario-arrow" aria-hidden="true">!</span>
-              </div>
-              <div class="scenario-title">Test Policy Guard: Unauthorized Merchant</div>
-              <div class="scenario-desc">Routes payment to a non-whitelisted rogue Stellar address -&gt; rejected on-chain (<code>MerchantNotAllowed</code>).</div>
-            </button>
+              <button class="scenario-btn scenario-policy" data-scenario="rogue_merchant" type="button">
+                <div class="scenario-btn-top">
+                  <span class="scenario-badge badge-amber mono">03 · ALLOWLIST GUARD</span>
+                  <span class="scenario-arrow mono" aria-hidden="true">TEST -&gt;</span>
+                </div>
+                <div class="scenario-title">Policy Guard: Unauthorized Merchant</div>
+                <div class="scenario-desc">
+                  Routes payment to non-whitelisted Stellar address -&gt; rejected on-chain (<code>MerchantNotAllowed</code>).
+                </div>
+              </button>
 
-            <button class="scenario-btn scenario-quantum" data-scenario="tampered_mldsa_sig" type="button">
-              <div class="scenario-btn-top">
-                <span class="scenario-badge badge-crimson">CAP-87 QUANTUM GUARD</span>
-                <span class="scenario-arrow" aria-hidden="true">X</span>
-              </div>
-              <div class="scenario-title">Test CAP-87 Quantum Guard: Tampered 1-Byte ML-DSA-44 Signature</div>
-              <div class="scenario-desc">Flips 1 byte inside the 2,420-byte FIPS 204 signature -&gt; triggers native <code>ml_dsa_44_verify</code> cryptographic panic.</div>
-            </button>
-          </div>
-
-          <!-- 4-Stage Pipeline Indicator -->
-          <div id="pipelineBar" class="pipeline-bar" aria-live="polite">
-            <div class="pipe-step" data-step="1">
-              <span class="pipe-num">1</span>
-              <span class="pipe-label">HTTP 402 Challenge</span>
+              <button class="scenario-btn scenario-quantum" data-scenario="tampered_mldsa_sig" type="button">
+                <div class="scenario-btn-top">
+                  <span class="scenario-badge badge-crimson mono">04 · CAP-87 QUANTUM GUARD</span>
+                  <span class="scenario-arrow mono" aria-hidden="true">TEST -&gt;</span>
+                </div>
+                <div class="scenario-title">Tampered 1-Byte ML-DSA-44 Signature</div>
+                <div class="scenario-desc">
+                  Flips 1 byte inside 2,420B FIPS 204 signature -&gt; triggers native <code>ml_dsa_44_verify</code> cryptographic panic.
+                </div>
+              </button>
             </div>
-            <div class="pipe-conn"></div>
-            <div class="pipe-step" data-step="2">
-              <span class="pipe-num">2</span>
-              <span class="pipe-label">ML-DSA-44 Sign</span>
-            </div>
-            <div class="pipe-conn"></div>
-            <div class="pipe-step" data-step="3">
-              <span class="pipe-num">3</span>
-              <span class="pipe-label">Soroban RPC Verify</span>
-            </div>
-            <div class="pipe-conn"></div>
-            <div class="pipe-step" data-step="4">
-              <span class="pipe-num">4</span>
-              <span class="pipe-label">x402 Settlement</span>
+
+            <!-- 4-Stage Pipeline Indicator -->
+            <div id="pipelineBar" class="pipeline-bar" aria-live="polite">
+              <div class="pipe-step" data-step="1">
+                <span class="pipe-num mono">1</span>
+                <span class="pipe-label">HTTP 402 Challenge</span>
+              </div>
+              <div class="pipe-conn" aria-hidden="true"></div>
+              <div class="pipe-step" data-step="2">
+                <span class="pipe-num mono">2</span>
+                <span class="pipe-label">ML-DSA-44 Sign</span>
+              </div>
+              <div class="pipe-conn" aria-hidden="true"></div>
+              <div class="pipe-step" data-step="3">
+                <span class="pipe-num mono">3</span>
+                <span class="pipe-label">Soroban RPC Verify</span>
+              </div>
+              <div class="pipe-conn" aria-hidden="true"></div>
+              <div class="pipe-step" data-step="4">
+                <span class="pipe-num mono">4</span>
+                <span class="pipe-label">x402 Settlement</span>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- Live Audit Receipt Stream -->
-        <div class="panel stream-panel" aria-label="Live Audit Receipt Stream">
+        <div id="section-stream" class="panel stream-panel" aria-label="Live Audit Receipt Stream">
           <div class="panel-header">
-            <div>
-              <h2>Live Audit Receipt Stream</h2>
-              <p class="panel-desc">End-to-end cryptographic trace: HTTP 402 challenge, ML-DSA-44 signature, Soroban RPC result, and unlocked payload.</p>
+            <div class="panel-header-copy">
+              <div class="panel-title-row">
+                <h2>Live Audit Receipt Stream</h2>
+              </div>
+              <p class="panel-desc">
+                End-to-end cryptographic trace: HTTP 402 challenge, ML-DSA-44 signature, Soroban Protocol 30 verdict, and unlocked payload.
+              </p>
             </div>
             <div class="stream-actions">
               <span id="receiptCountPill" class="count-pill mono">0 Events</span>
@@ -239,13 +300,17 @@
             </div>
           </div>
 
-          <div id="receiptStream" class="receipt-stream">
-            <div class="empty-stream">
-              <div class="empty-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3L20 6.5V12.5C20 17.2 16.6 21 12 22.5C7.4 21 4 17.2 4 12.5V6.5L12 3Z" stroke="currentColor" stroke-width="1.5"/><path d="M9 12L11 14L15.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="panel-body">
+            <div id="receiptStream" class="receipt-stream">
+              <div class="empty-stream">
+                <div class="empty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 3L19.5 6.2V12.2C19.5 16.7 16.4 20.4 12 21.8C7.6 20.4 4.5 16.7 4.5 12.2V6.2L12 3Z" stroke="currentColor" stroke-width="1.35"/><path d="M9 12L11 14L15.5 9.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+                </div>
+                <div class="empty-title">Ready for Post-Quantum Settlement</div>
+                <p class="empty-sub">
+                  Run any scenario above to inspect the live HTTP 402 challenge, 2,420-byte ML-DSA-44 signature, Soroban Protocol 30 verdict, and Stellar Expert receipt.
+                </p>
               </div>
-              <div class="empty-title">Ready for Post-Quantum Settlement</div>
-              <p class="empty-sub">Click any scenario button above to inspect the live HTTP 402 challenge, 2,420-byte ML-DSA-44 signature, Soroban Protocol 30 verdict, and Stellar Expert receipt.</p>
             </div>
           </div>
         </div>
@@ -254,13 +319,13 @@
 
     <footer class="footer">
       <div class="footer-left">
-        <span>BellGuard · Stellar Hacks: Full Orbit (Protocol 30)</span>
-        <span class="sep">·</span>
+        <span>BellGuard · Stellar Protocol 30 Custody Guardrail</span>
+        <span class="sep">|</span>
         <span class="mono">soroban-sdk v30 · @stellar/stellar-sdk v17.5 · @noble/post-quantum v0.8</span>
       </div>
       <div class="footer-right">
         <a href="https://stellar.expert/explorer/testnet" target="_blank" rel="noopener noreferrer">Stellar Expert Testnet</a>
-        <span class="sep">·</span>
+        <span class="sep">|</span>
         <a href="https://developers.stellar.org" target="_blank" rel="noopener noreferrer">Stellar Docs</a>
       </div>
     </footer>
